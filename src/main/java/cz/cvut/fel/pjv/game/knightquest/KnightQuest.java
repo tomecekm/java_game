@@ -37,6 +37,9 @@ public class KnightQuest extends Application {
         Knight knight = new Knight(-30,300);
         knight.spawn(window);
 
+        Princess princess = new Princess(170,390);
+        princess.spawn(window);
+
         // Create and exit button
         ImageView exit = new ImageView(exitImage);
         exit.setFitHeight(30);
