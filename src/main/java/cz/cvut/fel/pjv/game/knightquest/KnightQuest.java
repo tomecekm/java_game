@@ -34,7 +34,7 @@ public class KnightQuest extends Application {
         text.setFont(myFont);
         text.fillText("Knights Quest", 150, 150);
 
-        Knight knight = new Knight(-30,300);
+        Knight knight = new Knight(-30,300,300,300,"menu.png");
         knight.spawn(window);
 
         Princess princess = new Princess(170,390);
@@ -69,7 +69,7 @@ public class KnightQuest extends Application {
         level1.setTranslateY(-100);
         level1.setOpacity(0.6);
         addHover(level1);
-        // TODO: level1.setOnAction(e -> );
+        level1.setOnAction(e -> new Level1().start(stage) );
 
         Button level2 = new Button("Level 2");
         level2.setStyle(
@@ -89,6 +89,7 @@ public class KnightQuest extends Application {
         level2.setTranslateY(-40);
         level2.setOpacity(0.6);
         addHover(level2);
+        level2.setOnAction(e -> new Level2().start(stage) );
 
         StackPane root = new StackPane(canvas,level1,level2,exitButton);
         Scene scene = new Scene(root, windowWidth, windowHeight);
