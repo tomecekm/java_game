@@ -34,7 +34,7 @@ public class KnightQuest extends Application {
         text.setFont(myFont);
         text.fillText("Knights Quest", 150, 150);
 
-        Knight knight = new Knight(-30,300,300,300,"menu.png");
+        Knight knight = new Knight(50,395,95,110,"menu.png",1);
         knight.spawn(window);
 
         Princess princess = new Princess(170,390);

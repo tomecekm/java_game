@@ -9,7 +9,7 @@ import javafx.scene.canvas.Canvas;
 import java.io.IOException;
 
 public class Level2 {
-    private final Image level1 = new Image("level2.png");
+    private final Image level1 = new Image("mapLevel2.png");
     private final double windowHeight = 600;
     private final double windowWidth = 900;
     private final Canvas canvas = new Canvas(windowWidth, windowHeight);
@@ -18,7 +18,7 @@ public class Level2 {
         GraphicsContext window = canvas.getGraphicsContext2D();
         window.drawImage(level1, 0, 0, windowWidth, windowHeight);
 
-        Knight knight = new Knight(710,435,160,160,"level2.png");
+        Knight knight = new Knight(763,500,40,45,"mapLevel2.png",2);
         knight.spawn(window);
 
         StackPane root = new StackPane(canvas);
