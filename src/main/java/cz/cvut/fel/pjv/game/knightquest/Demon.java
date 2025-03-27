@@ -4,13 +4,15 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Demon extends Character {
 
-    public Demon(int spawnX, int spawnY) {
-        super(spawnX, spawnY);
+    public Demon(int posX, int posY) {
+        super(posX, posY);
     }
 
     @Override
     public void spawn(GraphicsContext gc) {
 
     }
+
+
 
 }

@@ -51,40 +51,18 @@ public class KnightQuest extends Application {
         exitButton.setTranslateY(-270);
         exitButton.setOnAction(e -> stage.close());
 
+        // Create Level1 button and its appearance
         Button level1 = new Button("Level 1");
-        level1.setStyle(
-                "-fx-background-color: #71B3B7; " +
-                        "-fx-border-color: white; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-width: 2px; " +
-                        "-fx-border-radius: 20px; " +  // rounded the edges
-                        "-fx-background-radius: 20px; " +
-                        "-fx-text-fill: white; " +
-                        "-fx-font-family: 'Times New Roman'; " +
-                        "-fx-font-size: 20px; " +
-                        "-fx-padding: 10px 10px;"
-
-        );
+        addAppearnce(level1);
         level1.setTranslateX(0);
         level1.setTranslateY(-100);
         level1.setOpacity(0.6);
         addHover(level1);
         level1.setOnAction(e -> new Level1().start(stage) );
 
+        // Create Level2 button and its appearance
         Button level2 = new Button("Level 2");
-        level2.setStyle(
-                "-fx-background-color: #71B3B7; " +
-                        "-fx-border-color: white; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-width: 2px; " +
-                        "-fx-border-radius: 20px; " +  // rounded the edges
-                        "-fx-background-radius: 20px; " +
-                        "-fx-text-fill: white; " +
-                        "-fx-font-family: 'Times New Roman'; " +
-                        "-fx-font-size: 20px; " +
-                        "-fx-padding: 10px 10px;"
-
-        );
+        addAppearnce(level2);
         level2.setTranslateX(0);
         level2.setTranslateY(-40);
         level2.setOpacity(0.6);
@@ -100,6 +78,27 @@ public class KnightQuest extends Application {
         stage.show();
     }
 
+    /**
+     * Add color, font etc.. to @param button
+     */
+    private void addAppearnce(Button button){
+        button.setStyle(
+                "-fx-background-color: #71B3B7; " +
+                        "-fx-border-color: white; " +
+                        "-fx-font-weight: bold; " +
+                        "-fx-border-width: 2px; " +
+                        "-fx-border-radius: 20px; " +  // rounded the edges
+                        "-fx-background-radius: 20px; " +
+                        "-fx-text-fill: white; " +
+                        "-fx-font-family: 'Times New Roman'; " +
+                        "-fx-font-size: 20px; " +
+                        "-fx-padding: 10px 10px;"
+
+        );
+    }
+    /**
+     * Add hover effect to @param button
+     */
     private void addHover(Button button) {
         button.setOnMouseEntered(e -> button.setStyle(
                 "-fx-background-color: #4A8A8F; " + // Darker blue while hover

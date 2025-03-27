@@ -14,6 +14,7 @@ public class Knight extends Character {
     private final int sizeY;
     private final Image background;
     private final int[][] currentMap;
+    private final int SPEED = 2;
 
     private final Image[] walkFrames = {
             new Image("knightwalk1.png"),
@@ -29,11 +30,13 @@ public class Knight extends Character {
     private final Image idleImage = new Image("knightmenu1.png");
     private int frameIndex = 0;
     private final Set<KeyCode> pressedKeys = new HashSet<>();
+
+    // Array for collisions in level2
     private final int[][] map1 = {
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
-            {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
+            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0},
@@ -43,7 +46,7 @@ public class Knight extends Character {
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0},
-            {0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0},
+            {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0},
             {0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -51,8 +54,8 @@ public class Knight extends Character {
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
     };
-
-    int[][] map2 = {
+    // Array for collisions in level2
+    private final int[][] map2 = {
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -75,8 +78,8 @@ public class Knight extends Character {
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0}
     };
 
-    public Knight(int spawnX, int spawnY, int sizeX, int sizeY, String backgroundPath,int level) {
-        super(spawnX, spawnY);
+    public Knight(int posX, int posY, int sizeX, int sizeY, String backgroundPath, int level) {
+        super(posX, posY);
         this.sizeX = sizeX;
         this.sizeY = sizeY;
         this.background = new Image(backgroundPath);
@@ -90,7 +93,7 @@ public class Knight extends Character {
 
     @Override
     public void spawn(GraphicsContext gc) {
-        gc.drawImage(walkFrames[frameIndex], spawnX, spawnY, sizeX, sizeY);
+        gc.drawImage(walkFrames[frameIndex], posX, posY, sizeX, sizeY);
     }
 
     private boolean isWalkable(int x, int y) {
@@ -100,56 +103,59 @@ public class Knight extends Character {
         return currentMap[tileY][tileX] == 1;
     }
 
-    public void move(Scene scene, GraphicsContext gc) {
+    public void enableControls(Scene scene) {
         scene.setOnKeyPressed((KeyEvent event) -> pressedKeys.add(event.getCode()));
         scene.setOnKeyReleased((KeyEvent event) -> pressedKeys.remove(event.getCode()));
-
-        new AnimationTimer() {
-            private long lastUpdate = 0;
-
-            @Override
-            public void handle(long now) {
-                boolean moving = false;
-
-                int newX = spawnX;
-                int newY = spawnY;
-
-                if (pressedKeys.contains(KeyCode.UP)) {
-                    newY -= 2;
-                    moving = true;
-                }
-                if (pressedKeys.contains(KeyCode.DOWN)) {
-                    newY += 2;
-                    moving = true;
-                }
-                if (pressedKeys.contains(KeyCode.LEFT)) {
-                    newX -= 2;
-                    moving = true;
-                }
-                if (pressedKeys.contains(KeyCode.RIGHT)) {
-                    newX += 2;
-                    moving = true;
-                }
-
-                if (isWalkable(newX, newY)) {
-                    spawnX = newX;
-                    spawnY = newY;
-                }
-
-                if (moving) {
-                    if (now - lastUpdate >= 100_000_000) {
-                        frameIndex = (frameIndex + 1) % walkFrames.length;
-                        lastUpdate = now;
-                    }
-                } else {
-                    frameIndex = 0;
-                }
-
-                gc.clearRect(0, 0, 900, 600);
-                gc.drawImage(background, 0, 0, 900, 600);
-                spawn(gc);
-            }
-        }.start();
     }
+    private long lastUpdate = 0;
+    public void update(long now) {
+        boolean moving = false;
+        int newX = posX;
+        int newY = posY;
+
+        if (pressedKeys.contains(KeyCode.UP)) {
+            newY -= SPEED;
+            moving = true;
+        }
+        if (pressedKeys.contains(KeyCode.DOWN)) {
+            newY += SPEED;
+            moving = true;
+        }
+        if (pressedKeys.contains(KeyCode.LEFT)) {
+            newX -= SPEED;
+            moving = true;
+        }
+        if (pressedKeys.contains(KeyCode.RIGHT)) {
+            newX += SPEED;
+            moving = true;
+        }
+
+        if (isWalkable(newX, newY)) {
+            posX = newX;
+            posY = newY;
+        }
+        // If knight is moving, every 100ms update his frameIndex -> create animation of walking
+        if (moving) {
+            if (now - lastUpdate >= 100_000_000){
+                frameIndex = (frameIndex + 1) % walkFrames.length;
+                lastUpdate = now;
+            }
+        }
+        else {
+            frameIndex = 0;
+        }
+
+    }
+
+    public boolean isCloseTo(Item item, KeyCode keycode){
+        int x = Math.abs(posX - item.getPosX());
+        int y = Math.abs(posY - item.getPosY());
+        // DEBUG:  System.out.println("x: " + x + " y: " + y + " pressed: " + pressedKeys.contains(keycode));
+        return x <= 10 && y <= 30 && pressedKeys.contains(keycode);
+    }
+
+
+
+
 }
 

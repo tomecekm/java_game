@@ -3,18 +3,21 @@ package cz.cvut.fel.pjv.game.knightquest;
 import javafx.scene.canvas.GraphicsContext;
 
 public abstract class Character {
-    protected int spawnX;
-    protected int spawnY;
+    protected int posX;
+    protected int posY;
 
-    public Character(int spawnX,int spawnY) {
-        this.spawnX = spawnX;
-        this.spawnY = spawnY;
+    public Character(int posX,int posY) {
+        this.posX = posX;
+        this.posY = posY;
     }
 
     public abstract void spawn(GraphicsContext gc);
 
+    public int getPosX() {
+        return posX;
+    }
 
-
-
-
+    public int getPosY() {
+        return posY;
+    }
 }

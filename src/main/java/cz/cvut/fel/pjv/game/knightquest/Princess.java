@@ -6,13 +6,15 @@ import javafx.scene.image.Image;
 public class Princess extends Character{
     private final Image princess = new Image("princess.png");
 
-    public Princess(int spawnX, int spawnY) {
-        super(spawnX, spawnY);
+    public Princess(int posX, int posY) {
+        super(posX, posY);
     }
 
     @Override
     public void spawn(GraphicsContext gc) {
-        gc.drawImage(princess,spawnX,spawnY,80,120);
+        gc.drawImage(princess,posX,posY,80,120);
     }
+
+
 
 }

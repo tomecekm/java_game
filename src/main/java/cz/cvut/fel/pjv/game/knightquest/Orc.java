@@ -21,15 +21,16 @@ public class Orc extends Character{
             new Image("orcwalk8.png")
     };
 
-    public Orc(int spawnX, int spawnY,int sizeX, int sizeY) {
-        super(spawnX, spawnY);
+    public Orc(int posX, int posY,int sizeX, int sizeY) {
+        super(posX, posY);
         this.sizeX = sizeX;
         this.sizeY = sizeY;
     }
 
+
     @Override
     public void spawn(GraphicsContext gc) {
-        gc.drawImage(walkFrames[frameIndex], spawnX, spawnY, sizeX, sizeY);
+
     }
 
 }
