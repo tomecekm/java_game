@@ -14,8 +14,13 @@ public class Knight extends Character {
     private final int sizeY;
     private final Image background;
     private final int[][] currentMap;
+    private boolean isDead = false;
     private final int SPEED = 2;
-    public int lives = 4;
+    private final Image hurtImage = new Image("knighthurt2.png");
+    private final Image deadImage = new Image("knightdead.png");
+    private boolean hurt = false;
+    private long hurtStartTime = 0;
+
 
     private final Image[] walkFrames = {
             new Image("knightwalk1.png"),
@@ -94,9 +99,17 @@ public class Knight extends Character {
 
     @Override
     public void spawn(GraphicsContext gc) {
-        gc.drawImage(walkFrames[frameIndex], posX, posY, sizeX, sizeY);
+        if (hurt && System.currentTimeMillis() - hurtStartTime < 300) {
+            gc.drawImage(hurtImage, posX, posY, sizeX, sizeY);
+        }
+        else if (isDead) {
+            gc.drawImage(deadImage, posX, posY, 40, 27);
+        }
+        else {
+            hurt = false;
+            gc.drawImage(walkFrames[frameIndex], posX, posY, sizeX, sizeY);
+        }
     }
-
     private boolean isWalkable(int x, int y) {
         int tileX = x / 30;
         int tileY = y / 30;
@@ -110,6 +123,7 @@ public class Knight extends Character {
     }
     private long lastUpdate = 0;
     public void update(long now) {
+        if (isDead) return;
         boolean moving = false;
         int newX = posX;
         int newY = posY;
@@ -154,6 +168,16 @@ public class Knight extends Character {
         // DEBUG:  System.out.println("x: " + x + " y: " + y + " pressed: " + pressedKeys.contains(keycode));
         return x <= 10 && y <= 30 && pressedKeys.contains(keycode);
     }
+
+    public void hurt() {
+        hurt = true;
+        hurtStartTime = System.currentTimeMillis();
+    }
+
+    public void die(){
+        isDead = true;
+    }
+
 
 
 

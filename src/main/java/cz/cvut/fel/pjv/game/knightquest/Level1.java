@@ -17,6 +17,8 @@ public class Level1 {
     static int knightLives = 4;
     static boolean recentlyHit = false;
     static long lastHitTime = 0;
+    long deathTime = 0;
+    boolean gameOverTriggered = false;
 
     public void start(Stage stage) {
         GraphicsContext window = canvas.getGraphicsContext2D();
@@ -64,6 +66,7 @@ public class Level1 {
                     if (!recentlyHit || nowMillis - lastHitTime > 1000) { // cooldown 1s
                         if (knightLives > 0) {
                             knightLives--;
+                            knight.hurt();
                         }
                         lastHitTime = nowMillis;
                         recentlyHit = true;
@@ -73,9 +76,17 @@ public class Level1 {
                 }
                 Hearts.renderLives(window, hearts, knightLives, windowWidth, windowHeight);
                 if (knightLives <= 0) {
-                    this.stop();
-                    Hearts.displayGameOver(window, windowWidth, windowHeight);
-                    return;
+                    if (!gameOverTriggered) {
+                        knight.die(); // zobrazí knightdead.png
+                        deathTime = System.currentTimeMillis();
+                        gameOverTriggered = true;
+                    }
+
+                    // Počkej 1000ms a pak zobraz GAME OVER a ukonči loop
+                    if (System.currentTimeMillis() - deathTime > 1000) {
+                        Hearts.displayGameOver(window, windowWidth, windowHeight);
+                        this.stop();
+                    }
                 }
 
 
