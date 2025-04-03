@@ -15,6 +15,7 @@ public class Knight extends Character {
     private final Image background;
     private final int[][] currentMap;
     private final int SPEED = 2;
+    public int lives = 4;
 
     private final Image[] walkFrames = {
             new Image("knightwalk1.png"),

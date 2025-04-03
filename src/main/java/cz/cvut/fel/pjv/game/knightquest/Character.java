@@ -20,4 +20,10 @@ public abstract class Character {
     public int getPosY() {
         return posY;
     }
+
+    public boolean isColliding(Character other) {
+        int xDiff = Math.abs(this.getPosX() - other.getPosX());
+        int yDiff = Math.abs(this.getPosY() - other.getPosY());
+        return xDiff < 30 && yDiff < 30;
+    }
 }

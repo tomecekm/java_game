@@ -1,36 +1,54 @@
 package cz.cvut.fel.pjv.game.knightquest;
-import javafx.animation.AnimationTimer;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.Scene;
-import java.util.HashSet;
-import java.util.Set;
 
 public class Orc extends Character{
     public final int sizeX;
     public final int sizeY;
+    private int direction = 1;
     private int frameIndex = 0;
-    private final Image[] walkFrames = {
-            new Image("orcwalk1.png"),
-            new Image("orcwalk2.png"),
-            new Image("orcwalk3.png"),
-            new Image("orcwalk4.png"),
-            new Image("orcwalk5.png"),
-            new Image("orcwalk6.png"),
-            new Image("orcwalk7.png"),
-            new Image("orcwalk8.png")
+    private long lastFrameTime = 0;
+    private final double speed = 0.7;
+    private double posXdouble;
+    private final long frameDuration = 450_000_000;
+    private Image[] walkFrames;
+    private final Image[] walkRightFrames = {
+            new Image("walkframe1.png"),
+            new Image("walkframe2.png")
+    };
+    private final Image[] walkLeftFrames = {
+            new Image("walkframe1rev.png"),
+            new Image("walkframe2rev.png")
     };
 
     public Orc(int posX, int posY,int sizeX, int sizeY) {
         super(posX, posY);
         this.sizeX = sizeX;
         this.sizeY = sizeY;
+        this.posXdouble = posX * 1.0;
+        this.walkFrames = walkRightFrames;
     }
 
 
     @Override
     public void spawn(GraphicsContext gc) {
+        gc.drawImage(walkFrames[frameIndex], posX, posY, sizeX, sizeY);
+    }
 
+    public void move(int border1,int border2){
+            posXdouble += direction * speed;
+            posX = (int) posXdouble;
+
+            if (posX <= border1 || posX >= border2) {
+                direction *= -1;
+                walkFrames = (direction == 1) ? walkRightFrames : walkLeftFrames;
+            }
+        long currentTime = System.nanoTime();
+        if (currentTime - lastFrameTime > frameDuration) {
+            frameIndex = (frameIndex + 1) % walkFrames.length;
+            lastFrameTime = currentTime;
+        }
     }
 
 }

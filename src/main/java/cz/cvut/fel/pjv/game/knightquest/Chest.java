@@ -8,7 +8,9 @@ import javafx.scene.text.Font;
 public class Chest extends Item{
     private final Image chest = new Image("chest.png");
     private final Image chestOpened = new Image("chest_opened.png");
-    private final Font myFont = Font.loadFont(getClass().getResourceAsStream("/Heraldic Shadows.otf"), 13);
+    private final Font myFont = Font.loadFont(getClass().getResourceAsStream("/yoster.ttf"), 13);
+    private int currentCharIndex = 0;
+    private long lastCharTime = 0;
 
     public Chest(int spawnX, int spawnY, int sizeX, int sizeY) {
         super(spawnX, spawnY, sizeX, sizeY);
@@ -24,12 +26,24 @@ public class Chest extends Item{
         gc.drawImage(chestOpened,spawnX,spawnY,sizeX,sizeY);
     }
 
-    /*public void showOpenMessage(GraphicsContext gc) {
+    /*public void drawAnimatedMessage(GraphicsContext gc, long now) {
+        String message = "You have found key in a chest!";
+        if (currentCharIndex < message.length()) {
+            if (now - lastCharTime > 30_000_000) {
+                currentCharIndex++;
+                lastCharTime = now;
+            }
+        }
+
         gc.setFill(Color.WHITE);
         gc.setFont(myFont);
-        gc.fillText("You have found key in a chest!\nMaybe you will need it for the second chest.", 200, 390);
+        String partial = message.substring(0, currentCharIndex);
+        String[] lines = partial.split("\n");
+        for (int i = 0; i < lines.length; i++) {
+            gc.fillText(lines[i], 170, 390 + i * 20);
+        }
+
 
     }*/
-
 
 }
