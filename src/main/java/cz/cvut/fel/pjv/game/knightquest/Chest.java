@@ -15,11 +15,12 @@ public class Chest extends Item{
     private long lastCharTime = 0;
     private boolean opened = false;
     private final List<Item> containedItems;
+    private final boolean requiresKey;
 
-
-    public Chest(int spawnX, int spawnY, int sizeX, int sizeY, List<Item> containedItems) {
+    public Chest(int spawnX, int spawnY, int sizeX, int sizeY, List<Item> containedItems, boolean requiresKey) {
         super(spawnX, spawnY, sizeX, sizeY);
         this.containedItems = containedItems;
+        this.requiresKey = requiresKey;
     }
 
     @Override
@@ -53,16 +54,21 @@ public class Chest extends Item{
     }*/
 
     public void update(GraphicsContext gc, Knight knight, Inventory inventory) {
-        if (opened || knight.isCloseTo(this, KeyCode.E)) {
+        if (opened || (knight.isCloseTo(this, KeyCode.E) &&
+                (!requiresKey || inventory.containsItem(Key.class)))) {
             showOpened(gc);
+
             if (!opened && containedItems != null) {
                 for (Item item : containedItems) {
                     inventory.add(item);
                 }
             }
+
             opened = true;
+
         } else {
             show(gc, spawnX, spawnY, sizeX, sizeY);
         }
     }
+
 }

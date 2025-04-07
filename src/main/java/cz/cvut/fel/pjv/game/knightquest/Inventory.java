@@ -3,13 +3,20 @@ package cz.cvut.fel.pjv.game.knightquest;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+import javafx.scene.text.Font;
+
+
 public class Inventory {
     private boolean visible = false;
     private final int slotCount = 3;
     private final int slotSize = 30;
     private final int padding = 5;
     private final int x = 200;
-    private final int y = 550;
+    private final int y = 50;
+    private final int createButtonW = 90;
+    private final int createButtonH = 25;
+    private final int createButtonX = 200 + ((slotSize + padding) * slotCount - createButtonW) / 2;
+    private final int createButtonY = 10;
 
     private final Item[] slots = new Item[slotCount];
 
@@ -34,6 +41,21 @@ public class Inventory {
                 // vykresli ikonu itemu pomocí jeho metody show()
                 slots[i].show(gc, x + i * (slotSize + padding), y, slotSize, slotSize);
             }
+            if (containsItem(Web.class) && containsItem(Stick.class)) {
+                if (containsItem(Web.class) && containsItem(Stick.class)) {
+                    gc.setFill(Color.web("#4CAF50")); // zelená
+                    gc.fillRoundRect(createButtonX, createButtonY, createButtonW, createButtonH, 10, 10);
+
+                    gc.setStroke(Color.web("#2E7D32")); // tmavý okraj
+                    gc.setLineWidth(1.5);
+                    gc.strokeRoundRect(createButtonX, createButtonY, createButtonW, createButtonH, 10, 10);
+
+                    gc.setFill(Color.WHITE);
+                    gc.setFont(Font.font("Verdana", 12));
+                    gc.fillText("Create Bow", createButtonX + 10, createButtonY + 17);
+                }
+
+            }
         }
     }
 
@@ -48,9 +70,38 @@ public class Inventory {
         return false; // inventář je plný
     }
 
-    public boolean isVisible() {
-        return visible;
+    public boolean containsItem(Class<?> itemType) {
+        for (Item item : slots) {
+            if (item != null && item.getClass().equals(itemType)) {
+                return true;
+            }
+        }
+        return false;
     }
+
+    public void removeFirst(Class<?> itemType) {
+        for (int i = 0; i < slotCount; i++) {
+            if (slots[i] != null && slots[i].getClass().equals(itemType)) {
+                slots[i] = null;
+                return;
+            }
+        }
+    }
+
+
+    public void handleClick(double mouseX, double mouseY) {
+        if (visible &&
+                mouseX >= createButtonX && mouseX <= createButtonX + createButtonW &&
+                mouseY >= createButtonY && mouseY <= createButtonY + createButtonH &&
+                containsItem(Web.class) && containsItem(Stick.class)) {
+
+            removeFirst(Web.class);
+            removeFirst(Stick.class);
+            add(new Bow(0, 0, 30, 30));
+        }
+    }
+
+
 
 
 

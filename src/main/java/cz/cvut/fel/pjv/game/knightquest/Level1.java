@@ -8,6 +8,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.canvas.Canvas;
 import java.util.Arrays;
+import javafx.scene.input.MouseEvent;
 
 public class Level1 {
     private final Image level1 = new Image("mapLevel1.png");
@@ -39,17 +40,22 @@ public class Level1 {
             }
         });
 
+        scene.setOnMouseClicked((MouseEvent event) -> {
+            inventory.handleClick(event.getSceneX(), event.getSceneY());
+        });
+
+
         scene.setOnKeyReleased(knight::unregisterInput);
 
         knight.SetOrc(orc);
         Chest chest1 = new Chest(235, 410, 40, 40, Arrays.asList(
                 new Key(0,0,30,30)
-        ));
+        ),false);
 
         Chest chest2 = new Chest(68, 100, 40, 40, Arrays.asList(
                 new Web(0, 0, 30, 30),
                 new Stick(0, 0, 30, 30)
-        ));
+        ),true);
 
         Hearts[] hearts = new Hearts[4];
         for (int i = 0; i < 4; i++) {
