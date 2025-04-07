@@ -21,7 +21,7 @@ public class Level2 {
         Knight knight = new Knight(763,500,40,45,"mapLevel2.png",2);
         knight.spawn(window);
 
-        Chest chest = new Chest(100,500,100,100);
+        //Chest chest = new Chest(100,500,100,100);
 
         StackPane root = new StackPane(canvas);
         Scene scene = new Scene(root, windowWidth, windowHeight);

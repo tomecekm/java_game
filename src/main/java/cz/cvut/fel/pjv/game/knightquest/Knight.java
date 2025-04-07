@@ -71,9 +71,12 @@ public class Knight extends Character {
         return currentMap[tileY][tileX] == 1;
     }
 
-    public void enableControls(Scene scene) {
-        scene.setOnKeyPressed((KeyEvent event) -> pressedKeys.add(event.getCode()));
-        scene.setOnKeyReleased((KeyEvent event) -> pressedKeys.remove(event.getCode()));
+    public void registerInput(KeyEvent event) {
+        pressedKeys.add(event.getCode());
+    }
+
+    public void unregisterInput(KeyEvent event) {
+        pressedKeys.remove(event.getCode());
     }
 
     private Orc orc;
@@ -105,11 +108,11 @@ public class Knight extends Character {
             moving = true;
         }
 
-        if (isWalkable(newX, newY) && !willCollide(newX, newY)) {
+        if (isWalkable(newX, newY) && !willCollide(newX, newY, orc.getPosX(), orc.getPosY(), orc.sizeX, orc.sizeY)) {
             posX = newX;
             posY = newY;
-
         }
+
         // If knight is moving, every 100ms update his frameIndex -> create animation of walking
         if (moving) {
             if (now - lastUpdate >= 100_000_000){
@@ -126,7 +129,6 @@ public class Knight extends Character {
     public boolean isCloseTo(Item item, KeyCode keycode){
         int x = Math.abs(posX - item.getPosX());
         int y = Math.abs(posY - item.getPosY());
-        // DEBUG:  System.out.println("x: " + x + " y: " + y + " pressed: " + pressedKeys.contains(keycode));
         return x <= 10 && y <= 30 && pressedKeys.contains(keycode);
     }
 
@@ -139,11 +141,11 @@ public class Knight extends Character {
         isDead = true;
     }
 
-    private boolean willCollide(int x, int y) {
-        return x + sizeX > orc.getPosX() &&
-                x < orc.getPosX() + orc.sizeX &&
-                y + sizeY > orc.getPosY() &&
-                y < orc.getPosY() + orc.sizeY;
+    private boolean willCollide(int x, int y, int otherX, int otherY, int otherWidth, int otherHeight) {
+        return x + sizeX > otherX &&
+                x < otherX + otherWidth &&
+                y + sizeY > otherY &&
+                y < otherY + otherHeight;
     }
 
     public boolean death(GraphicsContext gc, double w, double h) {
@@ -179,13 +181,11 @@ public class Knight extends Character {
 
     public void handleFireballCollision(int fireballX, int fireballY, int fireballWidth, int fireballHeight) {
         if (isDead) return;
-        boolean collided = posX + sizeX > fireballX &&
-                posX < fireballX + fireballWidth &&
-                posY + sizeY > fireballY &&
-                posY < fireballY + fireballHeight;
 
         long nowMillis = System.currentTimeMillis();
-        if (collided && nowMillis - lastHitTime > 1000) {
+        if (willCollide(posX, posY, fireballX, fireballY, fireballWidth, fireballHeight) &&
+                nowMillis - lastHitTime > 1000) {
+
             if (lives > 0) {
                 lives--;
                 hurt();
@@ -193,6 +193,11 @@ public class Knight extends Character {
             lastHitTime = nowMillis;
         }
     }
+
+    public void shoot(){
+        //TODO
+    }
+
 
 }
 

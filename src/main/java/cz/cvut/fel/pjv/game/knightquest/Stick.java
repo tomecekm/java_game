@@ -12,7 +12,7 @@ public class Stick extends Item{
     }
 
     @Override
-    public void show(GraphicsContext gc) {
+    public void show(GraphicsContext gc, int spawnX, int spawnY, int sizeX, int sizeY) {
         gc.drawImage(image,spawnX,spawnY,sizeX,sizeY);
     }
 }

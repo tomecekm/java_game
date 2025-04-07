@@ -12,16 +12,18 @@ public class Hearts extends Item {
     }
 
     @Override
-    public void show(GraphicsContext gc) {
+    public void show(GraphicsContext gc, int spawnX, int spawnY, int sizeX, int sizeY) {
         gc.drawImage(heartImage, spawnX, spawnY, sizeX, sizeY);
     }
 
 
     public static void renderLives(GraphicsContext gc, Hearts[] hearts, int lives, double canvasWidth, double canvasHeight) {
         for (int i = 0; i < lives && i < hearts.length; i++) {
-            hearts[i].show(gc);
+            Hearts heart = hearts[i];
+            heart.show(gc, heart.spawnX, heart.spawnY, heart.sizeX, heart.sizeY);
         }
     }
+
 
     public static void displayGameOver(GraphicsContext gc) {
         Font yoster = Font.loadFont(Hearts.class.getResourceAsStream("/yoster.ttf"), 80);

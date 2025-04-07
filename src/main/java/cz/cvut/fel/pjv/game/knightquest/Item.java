@@ -16,7 +16,7 @@ public abstract class Item {
         this.sizeY = sizeY;
     }
 
-    public abstract void show(GraphicsContext gc);
+    public abstract void show(GraphicsContext gc, int spawnX, int spawnY, int sizeX, int sizeY);
 
     public int getPosX() {
         return spawnX;

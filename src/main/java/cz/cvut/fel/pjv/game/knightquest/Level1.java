@@ -3,10 +3,11 @@ import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.canvas.Canvas;
-
+import java.util.Arrays;
 
 public class Level1 {
     private final Image level1 = new Image("mapLevel1.png");
@@ -27,11 +28,28 @@ public class Level1 {
         Orc orc = new Orc(100,280,53,37);
         Demon demon = new Demon(740,400, 65, 50);
         Knight knight = new Knight(63,540,40,45,"mapLevel1.png",1);
-        knight.enableControls(scene);
-        knight.SetOrc(orc);
+        Inventory inventory = new Inventory();
+        scene.setOnKeyPressed(event -> {
+            knight.registerInput(event);
 
-        Chest chest = new Chest(68,100,40,40);
-        Chest chest2 = new Chest(235,410,40,40);
+            if (event.getCode() == KeyCode.I) {
+                inventory.toggle();
+            } else if (event.getCode() == KeyCode.SPACE) {
+                knight.shoot();
+            }
+        });
+
+        scene.setOnKeyReleased(knight::unregisterInput);
+
+        knight.SetOrc(orc);
+        Chest chest1 = new Chest(235, 410, 40, 40, Arrays.asList(
+                new Key(0,0,30,30)
+        ));
+
+        Chest chest2 = new Chest(68, 100, 40, 40, Arrays.asList(
+                new Web(0, 0, 30, 30),
+                new Stick(0, 0, 30, 30)
+        ));
 
         Hearts[] hearts = new Hearts[4];
         for (int i = 0; i < 4; i++) {
@@ -54,8 +72,8 @@ public class Level1 {
                     knight.handleFireballCollision(demon.fireballX, demon.fireballY, 100, 30);
                 }
 
-                chest.update(window, knight);
-                chest2.update(window, knight);
+                chest2.update(window, knight, inventory);
+                chest1.update(window, knight, inventory);
 
                 knight.update(now);
                 knight.spawn(window);
@@ -66,11 +84,7 @@ public class Level1 {
                 }
 
                 Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
-
-
-
-
-
+                inventory.draw(window);
 
             }
         }.start();
