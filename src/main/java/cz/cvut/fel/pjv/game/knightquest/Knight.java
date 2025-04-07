@@ -1,6 +1,5 @@
 package cz.cvut.fel.pjv.game.knightquest;
 
-import javafx.animation.AnimationTimer;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
@@ -20,6 +19,9 @@ public class Knight extends Character {
     private final Image deadImage = new Image("knightdead.png");
     private boolean hurt = false;
     private long hurtStartTime = 0;
+    private int lives = 4;
+    private long deathTime = 0;
+    private long lastHitTime = 0;
 
 
     private final Image[] walkFrames = {
@@ -113,7 +115,7 @@ public class Knight extends Character {
     private boolean isWalkable(int x, int y) {
         int tileX = x / 30;
         int tileY = y / 30;
-        if (tileX < 0 || tileX >= 30 || tileY < 0 || tileY >= 20) return false;
+        if (tileX < 0 || tileX >= 30 || tileY < 0 || tileY >= 30) return false;
         return currentMap[tileY][tileX] == 1;
     }
 
@@ -121,6 +123,12 @@ public class Knight extends Character {
         scene.setOnKeyPressed((KeyEvent event) -> pressedKeys.add(event.getCode()));
         scene.setOnKeyReleased((KeyEvent event) -> pressedKeys.remove(event.getCode()));
     }
+
+    private Orc orc;
+    public void SetOrc(Orc orc) {
+        this.orc = orc;
+    }
+
     private long lastUpdate = 0;
     public void update(long now) {
         if (isDead) return;
@@ -145,9 +153,10 @@ public class Knight extends Character {
             moving = true;
         }
 
-        if (isWalkable(newX, newY)) {
+        if (isWalkable(newX, newY) && !willCollide(newX, newY)) {
             posX = newX;
             posY = newY;
+
         }
         // If knight is moving, every 100ms update his frameIndex -> create animation of walking
         if (moving) {
@@ -178,9 +187,60 @@ public class Knight extends Character {
         isDead = true;
     }
 
+    private boolean willCollide(int x, int y) {
+        return x + sizeX > orc.getPosX() &&
+                x < orc.getPosX() + orc.sizeX &&
+                y + sizeY > orc.getPosY() &&
+                y < orc.getPosY() + orc.sizeY;
+    }
 
+    public boolean death(GraphicsContext gc, double w, double h) {
+        if (lives <= 0) {
+            if (!isDead) {
+                die();
+                deathTime = System.currentTimeMillis();
+            }
+            if (System.currentTimeMillis() - deathTime > 1000) {
+                Hearts.displayGameOver(gc);
+                return true;
+            }
+        }
+        return false;
+    }
 
+    public void handleCollision(Character character) {
+        if (isColliding(character)) {
+            long nowMillis = System.currentTimeMillis();
+            if (nowMillis - lastHitTime > 1000) {
+                if (lives > 0) {
+                    lives--;
+                    hurt();
+                }
+                lastHitTime = nowMillis;
+            }
+        }
+    }
 
+    public int getLives() {
+        return lives;
+    }
+
+    public void handleFireballCollision(int fireballX, int fireballY, int fireballWidth, int fireballHeight) {
+        if (isDead) return;
+        boolean collided = posX + sizeX > fireballX &&
+                posX < fireballX + fireballWidth &&
+                posY + sizeY > fireballY &&
+                posY < fireballY + fireballHeight;
+
+        long nowMillis = System.currentTimeMillis();
+        if (collided && nowMillis - lastHitTime > 1000) {
+            if (lives > 0) {
+                lives--;
+                hurt();
+            }
+            lastHitTime = nowMillis;
+        }
+    }
 
 }
 

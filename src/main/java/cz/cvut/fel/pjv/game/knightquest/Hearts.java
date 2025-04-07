@@ -16,16 +16,16 @@ public class Hearts extends Item {
         gc.drawImage(heartImage, spawnX, spawnY, sizeX, sizeY);
     }
 
-    // Pomocná metoda pro zobrazení všech srdcí a případně GAME OVER
+
     public static void renderLives(GraphicsContext gc, Hearts[] hearts, int lives, double canvasWidth, double canvasHeight) {
         for (int i = 0; i < lives && i < hearts.length; i++) {
             hearts[i].show(gc);
         }
     }
 
-    public static void displayGameOver(GraphicsContext gc, double canvasWidth, double canvasHeight) {
+    public static void displayGameOver(GraphicsContext gc) {
         Font yoster = Font.loadFont(Hearts.class.getResourceAsStream("/yoster.ttf"), 80);
         gc.setFont(yoster);
-        gc.fillText("GAME OVER", canvasWidth / 2 - 250, canvasHeight / 2);
+        gc.fillText("GAME OVER", 200, 200);
     }
 }

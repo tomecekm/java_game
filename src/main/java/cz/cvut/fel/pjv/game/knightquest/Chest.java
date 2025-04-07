@@ -2,6 +2,7 @@ package cz.cvut.fel.pjv.game.knightquest;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
@@ -11,6 +12,8 @@ public class Chest extends Item{
     private final Font myFont = Font.loadFont(getClass().getResourceAsStream("/yoster.ttf"), 13);
     private int currentCharIndex = 0;
     private long lastCharTime = 0;
+    private boolean opened = false;
+
 
     public Chest(int spawnX, int spawnY, int sizeX, int sizeY) {
         super(spawnX, spawnY, sizeX, sizeY);
@@ -45,5 +48,15 @@ public class Chest extends Item{
 
 
     }*/
+
+    public void update(GraphicsContext gc, Knight knight) {
+        if (opened || knight.isCloseTo(this, KeyCode.E)) {
+            showOpened(gc);
+            opened = true;
+        } else {
+            show(gc);
+        }
+    }
+
 
 }
