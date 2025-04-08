@@ -27,7 +27,6 @@ public class Inventory {
     public void draw(GraphicsContext gc) {
         if (!visible) return;
 
-
         gc.setFill(Color.rgb(0, 0, 0, 0.5));
         gc.fillRect(x - padding, y - padding, (slotSize + padding) * slotCount, slotSize + 2 * padding);
 
@@ -59,7 +58,6 @@ public class Inventory {
         }
     }
 
-    // Přidání itemu do prvního volného slotu
     public boolean add(Item item) {
         for (int i = 0; i < slotCount; i++) {
             if (slots[i] == null) {
@@ -67,12 +65,12 @@ public class Inventory {
                 return true;
             }
         }
-        return false; // inventář je plný
+        return false; // inventory is full
     }
 
     public boolean containsItem(Class<?> itemType) {
         for (Item item : slots) {
-            if (item != null && item.getClass().equals(itemType)) {
+            if (item != null && itemType.isAssignableFrom(item.getClass())) {
                 return true;
             }
         }

@@ -30,6 +30,7 @@ public class Level1 {
         Demon demon = new Demon(740,400, 65, 50);
         Knight knight = new Knight(63,540,40,45,"mapLevel1.png",1);
         Inventory inventory = new Inventory();
+        knight.setInventory(inventory);
         scene.setOnKeyPressed(event -> {
             knight.registerInput(event);
 
@@ -75,7 +76,7 @@ public class Level1 {
                 demon.updateFireball();
                 demon.spawn(window);
                 if (demon.fireballActive) {
-                    knight.handleFireballCollision(demon.fireballX, demon.fireballY, 100, 30);
+                    knight.handleFireballCollision(demon.fireballX, demon.fireballY, 100, 30, demon.isAlive());
                 }
 
                 chest2.update(window, knight, inventory);
@@ -85,6 +86,8 @@ public class Level1 {
                 knight.spawn(window);
                 knight.handleCollision(orc);
                 knight.handleCollision(demon);
+                knight.handleArrowCollision(orc);
+                knight.handleArrowCollision(demon);
                 if (knight.death(window, windowWidth, windowWidth)) {
                     this.stop();
                 }

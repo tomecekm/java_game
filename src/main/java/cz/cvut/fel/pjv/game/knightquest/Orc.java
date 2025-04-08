@@ -13,6 +13,7 @@ public class Orc extends Character{
     private double posXdouble;
     private final long frameDuration = 450_000_000;
     private Image[] walkFrames;
+    private boolean alive = true;
     private final Image[] walkRightFrames = {
             new Image("walkframe1.png"),
             new Image("walkframe2.png")
@@ -21,6 +22,7 @@ public class Orc extends Character{
             new Image("walkframe1rev.png"),
             new Image("walkframe2rev.png")
     };
+    private final Image deadImage = new Image("orcDead.png");
 
     public Orc(int posX, int posY,int sizeX, int sizeY) {
         super(posX, posY);
@@ -33,10 +35,21 @@ public class Orc extends Character{
 
     @Override
     public void spawn(GraphicsContext gc) {
+        if (!alive) {
+            gc.drawImage(deadImage, posX, posY, 70, 50);
+            return;
+        }
         gc.drawImage(walkFrames[frameIndex], posX, posY, sizeX, sizeY);
     }
 
-    public void move(int border1,int border2){
+    public void setAlive(boolean alive) {
+        this.alive = alive;
+    }
+
+
+    public void move(int border1, int border2){
+            if(!alive)return;
+
             posXdouble += direction * speed;
             posX = (int) posXdouble;
 
@@ -51,4 +64,7 @@ public class Orc extends Character{
         }
     }
 
+    public boolean isAlive() {
+        return alive;
+    }
 }

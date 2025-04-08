@@ -4,7 +4,6 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.Scene;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -22,6 +21,24 @@ public class Knight extends Character {
     private int lives = 4;
     private long deathTime = 0;
     private long lastHitTime = 0;
+    private int arrowX;
+    private int arrowY;
+    private boolean arrowActive = false;
+    private final int arrowSpeed = 5;
+    private final Image arrowRight = new Image("arrowRight.png");
+    private final Image arrowLeft = new Image("arrowLeft.png");
+    private final Image arrowUp = new Image("arrowUp.png");
+    private final Image arrowDown = new Image("arrowDown.png");
+    private Image currentArrowImage = arrowRight;
+    private int lastDirectionX = 1;
+    private int lastDirectionY = 0;
+    private int arrowDirX;
+    private int arrowDirY;
+
+    private Inventory inventory;
+    public void setInventory(Inventory inventory) {
+        this.inventory = inventory;
+    }
 
     private final Image[] walkFrames = {
             new Image("knightwalk1.png"),
@@ -34,7 +51,6 @@ public class Knight extends Character {
             new Image("knightwalk8.png")
     };
 
-    private final Image idleImage = new Image("knightmenu1.png");
     private int frameIndex = 0;
     private final Set<KeyCode> pressedKeys = new HashSet<>();
 
@@ -63,6 +79,14 @@ public class Knight extends Character {
             hurt = false;
             gc.drawImage(walkFrames[frameIndex], posX, posY, sizeX, sizeY);
         }
+        if (arrowActive) {
+            if (arrowDirY != 0) {
+                gc.drawImage(currentArrowImage, arrowX, arrowY, 20, 40); // UP/DOWN
+            } else {
+                gc.drawImage(currentArrowImage, arrowX, arrowY, 40, 20); // LEFT/RIGHT
+            }
+        }
+
     }
     private boolean isWalkable(int x, int y) {
         int tileX = x / 30;
@@ -91,24 +115,32 @@ public class Knight extends Character {
         int newX = posX;
         int newY = posY;
 
-        if (pressedKeys.contains(KeyCode.UP)) {
+        if (pressedKeys.contains(KeyCode.UP) || pressedKeys.contains(KeyCode.W)) {
             newY -= SPEED;
+            lastDirectionX = 0;
+            lastDirectionY = -1;
             moving = true;
         }
-        if (pressedKeys.contains(KeyCode.DOWN)) {
+        if (pressedKeys.contains(KeyCode.DOWN) || pressedKeys.contains(KeyCode.S)) {
             newY += SPEED;
+            lastDirectionX = 0;
+            lastDirectionY = 1;
             moving = true;
         }
-        if (pressedKeys.contains(KeyCode.LEFT)) {
+        if (pressedKeys.contains(KeyCode.LEFT) || pressedKeys.contains(KeyCode.A)) {
             newX -= SPEED;
+            lastDirectionX = -1;
+            lastDirectionY = 0;
             moving = true;
         }
-        if (pressedKeys.contains(KeyCode.RIGHT)) {
+        if (pressedKeys.contains(KeyCode.RIGHT) || pressedKeys.contains(KeyCode.D)) {
             newX += SPEED;
+            lastDirectionX = 1;
+            lastDirectionY = 0;
             moving = true;
         }
-
-        if (isWalkable(newX, newY) && !willCollide(newX, newY, orc.getPosX(), orc.getPosY(), orc.sizeX, orc.sizeY)) {
+        boolean collidesWithOrc = orc.isAlive() && willCollide(newX, newY, orc.getPosX(), orc.getPosY(), orc.sizeX, orc.sizeY);
+        if (isWalkable(newX, newY) && (!collidesWithOrc)) {
             posX = newX;
             posY = newY;
         }
@@ -122,6 +154,15 @@ public class Knight extends Character {
         }
         else {
             frameIndex = 0;
+        }
+
+        if (arrowActive) {
+            arrowX += arrowDirX * arrowSpeed;
+            arrowY += arrowDirY * arrowSpeed;
+
+            if (arrowX < 0 || arrowX > 900 || arrowY < 0 || arrowY > 600) {
+                arrowActive = false;
+            }
         }
 
     }
@@ -163,6 +204,8 @@ public class Knight extends Character {
     }
 
     public void handleCollision(Character character) {
+        if (character instanceof Orc orc && !orc.isAlive()) return;
+        if (character instanceof Demon demon && !demon.isAlive()) return;
         if (isColliding(character)) {
             long nowMillis = System.currentTimeMillis();
             if (nowMillis - lastHitTime > 1000) {
@@ -179,8 +222,8 @@ public class Knight extends Character {
         return lives;
     }
 
-    public void handleFireballCollision(int fireballX, int fireballY, int fireballWidth, int fireballHeight) {
-        if (isDead) return;
+    public void handleFireballCollision(int fireballX, int fireballY, int fireballWidth, int fireballHeight, boolean demonAlive) {
+        if (isDead || !demonAlive) return;
 
         long nowMillis = System.currentTimeMillis();
         if (willCollide(posX, posY, fireballX, fireballY, fireballWidth, fireballHeight) &&
@@ -194,10 +237,48 @@ public class Knight extends Character {
         }
     }
 
-    public void shoot(){
-        //TODO
+    public void shoot() {
+        if(!inventory.containsItem(Bow.class)){
+            System.out.println("Bow doesn't exist");
+            return;
+         }
+        if (!arrowActive) {
+            arrowX = posX + sizeX / 2;
+            arrowY = posY + sizeY / 2;
+
+            arrowDirX = lastDirectionX;
+            arrowDirY = lastDirectionY;
+
+            if (arrowDirX == 1) currentArrowImage = arrowRight;
+            else if (arrowDirX == -1) currentArrowImage = arrowLeft;
+            else if (arrowDirY == -1) currentArrowImage = arrowUp;
+            else if (arrowDirY == 1) currentArrowImage = arrowDown;
+
+            arrowActive = true;
+        }
     }
 
+    public void handleArrowCollision(Character character) {
+        if (!arrowActive || character == null) return;
+
+        int arrowWidth = (arrowDirY != 0) ? 20 : 40;
+        int arrowHeight = (arrowDirY != 0) ? 40 : 20;
+
+        boolean hit = arrowX + arrowWidth > character.getPosX() &&
+                arrowX < character.getPosX() + 50 &&
+                arrowY + arrowHeight > character.getPosY() &&
+                arrowY < character.getPosY() + 50;
+
+        if (hit) {
+            arrowActive = false;
+
+            if (character instanceof Orc orc) {
+                orc.setAlive(false);
+            } else if (character instanceof Demon demon) {
+                demon.hitByArrow();
+            }
+        }
+    }
 
 }
 

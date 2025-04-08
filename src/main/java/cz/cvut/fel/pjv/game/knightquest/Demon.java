@@ -9,6 +9,13 @@ public class Demon extends Character {
     private int frameIndex = 0;
     private final long frameDuration = 300_000_000;
     private long lastFrameTime = 0;
+    private int lives = 2;
+    private boolean alive = true;
+    private long deathTime = 0;
+    private final long deadPhase1Duration = 500;
+    private final long deadPhase2Duration = 1000;
+    private final Image deadImage1 = new Image("demonDead.png");
+    private final Image deadImage2 = new Image("demonDead2.png");
 
     int fireballX;
     int fireballY;
@@ -33,16 +40,37 @@ public class Demon extends Character {
 
     @Override
     public void spawn(GraphicsContext gc) {
-        // Vykresli démona
+        if (!alive) {
+            long elapsed = System.currentTimeMillis() - deathTime;
+
+            if (elapsed < deadPhase1Duration) {
+                gc.drawImage(deadImage1, posX, posY, sizeX, sizeY);
+            } else if (elapsed < deadPhase1Duration + deadPhase2Duration) {
+                gc.drawImage(deadImage2, posX, posY, sizeX, sizeY);
+            }
+            // po 1.5 sekundě se nezobrazí nic (zmizí)
+            return;
+        }
+
         gc.drawImage(flyFrames[frameIndex], posX, posY, sizeX, sizeY);
 
-        // Vykresli ohnivou kouli pokud je aktivní
         if (fireballActive) {
             gc.drawImage(fireball, fireballX, fireballY, 100, 30);
         }
     }
 
+
+    public void setAlive(boolean alive) {
+        this.alive = alive;
+    }
+
+    public boolean isAlive() {
+        return alive;
+    }
+
     public void animate() {
+        if (!alive) return;
+
         long currentTime = System.nanoTime();
         if (currentTime - lastFrameTime > frameDuration) {
             frameIndex = (frameIndex + 1) % flyFrames.length;
@@ -56,12 +84,19 @@ public class Demon extends Character {
     }
 
     public void shootFireball() {
+        if (!alive) return;
+
         fireballX = posX - 40; // start X
         fireballY = posY  -15 + sizeY / 2; // start Y
         fireballActive = true;
     }
 
     public void updateFireball() {
+        if (!alive) {
+            fireballActive = false;
+            return;
+        }
+
         if (fireballActive) {
             fireballX -= fireballSpeed; // fly left
 
@@ -69,6 +104,14 @@ public class Demon extends Character {
             if (fireballX < posX - 200) {
                 fireballActive = false;
             }
+        }
+    }
+
+    public void hitByArrow() {
+        lives--;
+        if (lives <= 0) {
+            alive = false;
+            deathTime = System.currentTimeMillis();
         }
     }
 }
