@@ -70,7 +70,7 @@ public class Level1 {
                 window.drawImage(level1, 0, 0, windowWidth, windowHeight);
 
                 orc.spawn(window);
-                orc.move(55,550);
+                orc.move(55,550,280);
 
                 demon.animate();
                 demon.updateFireball();

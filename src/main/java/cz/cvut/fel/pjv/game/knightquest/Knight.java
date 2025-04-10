@@ -239,7 +239,7 @@ public class Knight extends Character {
 
     public void shoot() {
         if(!inventory.containsItem(Bow.class)){
-            System.out.println("Bow doesn't exist");
+            System.out.println("You can't shoot without a bow!");
             return;
          }
         if (!arrowActive) {

@@ -47,11 +47,12 @@ public class Orc extends Character{
     }
 
 
-    public void move(int border1, int border2){
+    public void move(int border1, int border2,int borderY){
             if(!alive)return;
 
             posXdouble += direction * speed;
             posX = (int) posXdouble;
+            posY = borderY;
 
             if (posX <= border1 || posX >= border2) {
                 direction *= -1;
