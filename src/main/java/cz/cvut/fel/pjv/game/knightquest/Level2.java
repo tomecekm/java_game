@@ -48,8 +48,16 @@ public class Level2 {
 
         Orc orc1 = new Orc(100,280,53,37);
         Orc orc2 = new Orc(650,500,53,37);
+        Orc orc3 = new Orc(250,100,53,37);
+        Demon demon = new Demon(300,250, 65, 50);
+        Demon demon2 = new Demon(500,35, 65, 50);
+        Wizzard wizard = new Wizzard(730,220);
         knight.SetOrc(orc1);
         knight.SetOrc(orc2);
+        Hearts[] hearts = new Hearts[4];
+        for (int i = 0; i < 4; i++) {
+            hearts[i] = new Hearts(10 + i * 40, 10, 30, 30);
+        }
 
         new AnimationTimer(){
             @Override
@@ -60,13 +68,44 @@ public class Level2 {
 
                 knight.update(now);
                 knight.spawn(window);
+                knight.handleCollision(orc1);
+                knight.handleCollision(orc2);
+                knight.handleCollision(orc3);
+
+                demon.animate();
+                demon.updateFireball();
+                demon.spawn(window);
+                if (demon.fireballActive) {
+                    knight.handleFireballCollision(demon.fireballX, demon.fireballY, 100, 30, demon.isAlive());
+                }
+
+                demon2.animate();
+                demon2.updateFireball();
+                demon2.spawn(window);
+                if (demon2.fireballActive) {
+                    knight.handleFireballCollision(demon2.fireballX, demon2.fireballY, 100, 30, demon2.isAlive());
+                }
 
                 orc1.spawn(window);
                 orc1.move(45,530,500);
 
                 orc2.spawn(window);
-                orc2.move(550,780,410);
-                
+                orc2.move(550,750,410);
+
+                orc3.spawn(window);
+                orc3.move(210,350,100);
+
+                wizard.animate();
+                wizard.updateFireball();
+                wizard.spawn(window);
+                if (wizard.fireballActive) {
+                    knight.handleFireballCollision(wizard.fireballX, wizard.fireballY, 100, 30, wizard.isAlive());
+                }
+
+                Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
+                if (knight.death(window, windowWidth, windowWidth)) {
+                    this.stop();
+                }
                 inventory.draw(window);
             }
         }.start();

@@ -1,0 +1,120 @@
+package cz.cvut.fel.pjv.game.knightquest;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+
+public class Wizzard extends Character {
+    public final int sizeX = 50;
+    public final int sizeY = 70;
+    private int frameIndex = 0;
+    private final long frameDuration = 250_000_000;
+    private long lastFrameTime = 0;
+    private int lives = 4;
+    private boolean alive = true;
+    private long deathTime = 0;
+    private final long deathPhaseDuration = 500;
+    
+    // Four death images instead of two
+    private final Image[] deadImages = {
+        new Image("wizzardDead1.png"),
+        new Image("wizzardDead2.png"),
+        new Image("wizzardDead3.png"),
+        new Image("wizzardDead4.png")
+    };
+
+    int fireballX;
+    int fireballY;
+    boolean fireballActive = false;
+    private final int fireballSpeed = 5;
+
+    private final Image[] attackFrames = {
+            new Image("wizzard1.png"),
+            new Image("wizzard2.png"),
+            new Image("wizzard3.png")
+    };
+
+    private final Image fireball = new Image("attack.png");
+
+    public Wizzard(int spawnX, int spawnY) {
+        super(spawnX, spawnY);
+    }
+
+    @Override
+    public void spawn(GraphicsContext gc) {
+        if (!alive) {
+            long elapsed = System.currentTimeMillis() - deathTime;
+            // Calculate which death image to show based on elapsed time
+            int deathPhase = (int)(elapsed / deathPhaseDuration);
+            
+            if (deathPhase < deadImages.length) {
+                gc.drawImage(deadImages[deathPhase], posX, posY, sizeX, sizeY);
+            }
+            return;
+        }
+
+        gc.drawImage(attackFrames[frameIndex], posX, posY, sizeX, sizeY);
+
+        if (fireballActive) {
+            gc.drawImage(fireball, fireballX, fireballY, 50, 20);
+        }
+    }
+
+    public void setAlive(boolean alive) {
+        this.alive = alive;
+    }
+
+    public boolean isAlive() {
+        return alive;
+    }
+
+    public void animate() {
+        if (!alive) return;
+
+        long currentTime = System.nanoTime();
+        if (currentTime - lastFrameTime > frameDuration) {
+            frameIndex = (frameIndex + 1) % attackFrames.length;
+            lastFrameTime = currentTime;
+
+            // Shoot fireball at specific frame
+            if (frameIndex == 2 && !fireballActive) {
+                shootFireball();
+            }
+        }
+    }
+
+    public void shootFireball() {
+        if (!alive) return;
+
+        fireballX = posX - 40;
+        fireballY = posY + sizeY / 2 - 15;
+        fireballActive = true;
+    }
+
+    public void updateFireball() {
+        if (!alive) {
+            fireballActive = false;
+            return;
+        }
+
+        if (fireballActive) {
+            fireballX -= fireballSpeed;
+
+            // disappear after certain distance
+            if (fireballX < posX - 200) {
+                fireballActive = false;
+            }
+        }
+    }
+
+    public void hitByArrow() {
+        lives--;
+        if (lives <= 0) {
+            alive = false;
+            deathTime = System.currentTimeMillis();
+        }
+    }
+
+    public int getLives() {
+        return lives;
+    }
+}

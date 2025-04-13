@@ -101,7 +101,7 @@ public class Demon extends Character {
             fireballX -= fireballSpeed; // fly left
 
             // disappear
-            if (fireballX < posX - 200) {
+            if (fireballX < posX - 300) {
                 fireballActive = false;
             }
         }
