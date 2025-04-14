@@ -15,6 +15,17 @@ public class Level1 {
     private final double windowHeight = 600;
     private final double windowWidth = 900;
     private final Canvas canvas = new Canvas(windowWidth, windowHeight);
+    
+    // Add constants for the transition area
+    private final int TRANSITION_X = 760;
+    private final int TRANSITION_Y = 50;
+    private final int TRANSITION_AREA = 50;
+
+    private boolean checkLevelTransition(Knight knight) {
+        return knight.getPosX() >= TRANSITION_X && 
+               knight.getPosY() <= TRANSITION_Y && 
+               knight.pressedKeys.contains(KeyCode.E);
+    }
 
     public void start(Stage stage) {
         GraphicsContext window = canvas.getGraphicsContext2D();
@@ -25,7 +36,6 @@ public class Level1 {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
-
         Orc orc = new Orc(100,280,53,37);
         Demon demon = new Demon(740,400, 65, 50);
         Knight knight = new Knight(63,540,40,45,"mapLevel1.png",1);
@@ -69,6 +79,19 @@ public class Level1 {
                 window.clearRect(0, 0, windowWidth, windowHeight);
                 window.drawImage(level1, 0, 0, windowWidth, windowHeight);
 
+                // Add level transition check
+                if (checkLevelTransition(knight)) {
+                    this.stop();
+                    new Level2().start(stage);
+                    return;
+                }
+
+                /*// Draw transition hint when knight is near the area
+                if (knight.getPosX() >= TRANSITION_X && knight.getPosY() <= TRANSITION_Y) {
+                    window.setFill(javafx.scene.paint.Color.WHITE);
+                    window.setFont(new javafx.scene.text.Font(14));
+                    window.fillText("Press 'E' to enter Level 2", TRANSITION_X - 100, TRANSITION_Y + 20);
+                }*/
                 orc.spawn(window);
                 orc.move(55,550,280);
 
@@ -94,7 +117,6 @@ public class Level1 {
 
                 Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
                 inventory.draw(window);
-
             }
         }.start();
 

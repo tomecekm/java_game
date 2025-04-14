@@ -37,7 +37,7 @@ public class KnightQuest extends Application {
         Knight knight = new Knight(50,395,95,110,"menu.png",1);
         knight.spawn(window);
 
-        Princess princess = new Princess(170,390);
+        Princess princess = new Princess(170,390, 80, 120);
         princess.spawn(window);
 
         // Create and exit button

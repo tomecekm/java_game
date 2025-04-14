@@ -28,6 +28,7 @@ public class Level2 {
 
         Knight knight = new Knight(763,500,40,45,"mapLevel2.png",2);
         Inventory inventory = new Inventory();
+        inventory.add(new Bow(0, 0, 30, 30));
         knight.setInventory(inventory);
         
         scene.setOnKeyPressed(event -> {
@@ -52,6 +53,7 @@ public class Level2 {
         Demon demon = new Demon(300,250, 65, 50);
         Demon demon2 = new Demon(500,35, 65, 50);
         Wizzard wizard = new Wizzard(730,220);
+        Princess princess = new Princess(790,100,40,60);
         knight.SetOrc(orc1);
         knight.SetOrc(orc2);
         Hearts[] hearts = new Hearts[4];
@@ -69,8 +71,11 @@ public class Level2 {
                 knight.update(now);
                 knight.spawn(window);
                 knight.handleCollision(orc1);
+                knight.handleArrowCollision(orc1);
                 knight.handleCollision(orc2);
+                knight.handleArrowCollision(orc2);
                 knight.handleCollision(orc3);
+                knight.handleArrowCollision(orc3);
 
                 demon.animate();
                 demon.updateFireball();
@@ -78,6 +83,7 @@ public class Level2 {
                 if (demon.fireballActive) {
                     knight.handleFireballCollision(demon.fireballX, demon.fireballY, 100, 30, demon.isAlive());
                 }
+                knight.handleArrowCollision(demon);
 
                 demon2.animate();
                 demon2.updateFireball();
@@ -85,6 +91,7 @@ public class Level2 {
                 if (demon2.fireballActive) {
                     knight.handleFireballCollision(demon2.fireballX, demon2.fireballY, 100, 30, demon2.isAlive());
                 }
+                knight.handleArrowCollision(demon2);
 
                 orc1.spawn(window);
                 orc1.move(45,530,500);
@@ -101,6 +108,9 @@ public class Level2 {
                 if (wizard.fireballActive) {
                     knight.handleFireballCollision(wizard.fireballX, wizard.fireballY, 100, 30, wizard.isAlive());
                 }
+                knight.handleArrowCollision(wizard);
+
+                princess.spawn(window);
 
                 Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
                 if (knight.death(window, windowWidth, windowWidth)) {
