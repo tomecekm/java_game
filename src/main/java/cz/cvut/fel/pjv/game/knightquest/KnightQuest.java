@@ -81,7 +81,7 @@ public class KnightQuest extends Application {
     /**
      * Add color, font etc.. to @param button
      */
-    private void addAppearnce(Button button){
+    public static void addAppearnce(Button button){
         button.setStyle(
                 "-fx-background-color: #71B3B7; " +
                         "-fx-border-color: white; " +
@@ -99,7 +99,7 @@ public class KnightQuest extends Application {
     /**
      * Add hover effect to @param button
      */
-    private void addHover(Button button) {
+    public static void addHover(Button button) {
         button.setOnMouseEntered(e -> button.setStyle(
                 "-fx-background-color: #4A8A8F; " + // Darker blue while hover
                         "-fx-border-color: white; " +

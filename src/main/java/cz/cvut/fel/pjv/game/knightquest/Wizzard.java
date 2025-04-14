@@ -100,7 +100,7 @@ public class Wizzard extends Character {
             fireballX -= fireballSpeed;
 
             // disappear after certain distance
-            if (fireballX < posX - 200) {
+            if (fireballX < posX - 250) {
                 fireballActive = false;
             }
         }

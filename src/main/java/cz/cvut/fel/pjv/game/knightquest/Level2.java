@@ -8,6 +8,11 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.control.Button;
+
+import java.io.IOException;
 
 
 public class Level2 {
@@ -15,6 +20,38 @@ public class Level2 {
     private final double windowHeight = 600;
     private final double windowWidth = 900;
     private final Canvas canvas = new Canvas(windowWidth, windowHeight);
+    private boolean gameEnded = false;
+     private final Image backgroundImage = new Image("menu.png");
+    private final Font myFont = Font.loadFont(getClass().getResourceAsStream("/Heraldic Shadows.otf"), 80);
+
+    private void showEndScreen(Stage stage) {
+        StackPane endRoot = new StackPane();
+        Scene endScene = new Scene(endRoot, windowWidth, windowHeight);
+        Canvas endCanvas = new Canvas(windowWidth, windowHeight);
+        GraphicsContext endGC = endCanvas.getGraphicsContext2D();
+
+        endGC.drawImage(backgroundImage, 0, 0, windowWidth, windowHeight);
+        endGC.setFill(Color.web("#003366"));
+        endGC.setFont(myFont);
+        endGC.fillText("YOU DID IT!", 240, 140);
+
+        Button menuButton = new Button("Return to Main Menu");
+        KnightQuest.addAppearnce(menuButton);
+        KnightQuest.addHover(menuButton);
+        menuButton.setOnAction(e -> {
+            try {
+                new KnightQuest().start(stage);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
+
+        endRoot.getChildren().addAll(endCanvas, menuButton);
+        menuButton.setTranslateX(0);
+        menuButton.setTranslateY(-100);
+
+        stage.setScene(endScene);
+    }
 
     public void start(Stage stage) {
         GraphicsContext window = canvas.getGraphicsContext2D();
@@ -53,7 +90,7 @@ public class Level2 {
         Demon demon = new Demon(300,250, 65, 50);
         Demon demon2 = new Demon(500,35, 65, 50);
         Wizzard wizard = new Wizzard(730,220);
-        Princess princess = new Princess(790,100,40,60);
+        Princess princess = new Princess(790,90,40,60);
         knight.SetOrc(orc1);
         knight.SetOrc(orc2);
         Hearts[] hearts = new Hearts[4];
@@ -114,6 +151,16 @@ public class Level2 {
 
                 Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
                 if (knight.death(window, windowWidth, windowWidth)) {
+                    this.stop();
+                }
+
+                if (Math.abs(knight.getPosX() - princess.getPosX()) < 80 &&
+                        Math.abs(knight.getPosY() - princess.getPosY()) < 80) {
+                   Tools.drawAnimatedMessage(window, now, Tools.princessMessage, princess.getPosX() - 70, princess.getPosY());
+                }
+                if (knight.endGame(princess)) {
+                    gameEnded = true;
+                    showEndScreen(stage);
                     this.stop();
                 }
                 inventory.draw(window);

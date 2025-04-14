@@ -225,8 +225,13 @@ public class Knight extends Character {
     public void handleFireballCollision(int fireballX, int fireballY, int fireballWidth, int fireballHeight, boolean demonAlive) {
         if (isDead || !demonAlive) return;
 
+        // Adjust hitbox size and position
+        int adjustedFireballWidth = 40;  // Reduced from 100
+        int adjustedFireballHeight = 20; // Reduced from 30
+        int adjustedFireballY = fireballY + 5; // Shift hitbox up slightly
+
         long nowMillis = System.currentTimeMillis();
-        if (willCollide(posX, posY, fireballX, fireballY, fireballWidth, fireballHeight) &&
+        if (willCollide(posX, posY, fireballX, adjustedFireballY, adjustedFireballWidth, adjustedFireballHeight) &&
                 nowMillis - lastHitTime > 1000) {
 
             if (lives > 0) {
@@ -276,9 +281,21 @@ public class Knight extends Character {
                 orc.setAlive(false);
             } else if (character instanceof Demon demon) {
                 demon.hitByArrow();
+            } else if (character instanceof Wizzard wizard) {
+                wizard.hitByArrow();
             }
         }
     }
 
+    private final int PRINCESS_INTERACTION_DISTANCE = 80;
+    
+    public boolean endGame(Princess princess) {
+        int distanceX = Math.abs(posX - princess.getPosX());
+        int distanceY = Math.abs(posY - princess.getPosY());
+
+        return distanceX <= PRINCESS_INTERACTION_DISTANCE &&
+               distanceY <= PRINCESS_INTERACTION_DISTANCE && 
+               pressedKeys.contains(KeyCode.E);
+    }
 }
 

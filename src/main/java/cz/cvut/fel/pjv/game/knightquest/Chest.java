@@ -5,6 +5,7 @@ import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.text.Font;
 import java.util.List;
+import javafx.scene.paint.Color;
 
 
 public class Chest extends Item{
@@ -33,25 +34,6 @@ public class Chest extends Item{
         gc.drawImage(chestOpened,spawnX,spawnY,sizeX,sizeY);
     }
 
-    /*public void drawAnimatedMessage(GraphicsContext gc, long now) {
-        String message = "You have found key in a chest!";
-        if (currentCharIndex < message.length()) {
-            if (now - lastCharTime > 30_000_000) {
-                currentCharIndex++;
-                lastCharTime = now;
-            }
-        }
-
-        gc.setFill(Color.WHITE);
-        gc.setFont(myFont);
-        String partial = message.substring(0, currentCharIndex);
-        String[] lines = partial.split("\n");
-        for (int i = 0; i < lines.length; i++) {
-            gc.fillText(lines[i], 170, 390 + i * 20);
-        }
-
-
-    }*/
 
     public void update(GraphicsContext gc, Knight knight, Inventory inventory) {
         if (opened || (knight.isCloseTo(this, KeyCode.E) &&
