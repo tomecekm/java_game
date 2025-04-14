@@ -18,8 +18,7 @@ public class Wizzard extends Character {
     private final Image[] deadImages = {
         new Image("wizzardDead1.png"),
         new Image("wizzardDead2.png"),
-        new Image("wizzardDead3.png"),
-        new Image("wizzardDead4.png")
+        new Image("wizzardDead3.png")
     };
 
     int fireballX;
