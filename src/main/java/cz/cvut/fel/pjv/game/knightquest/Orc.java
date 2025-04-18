@@ -2,8 +2,10 @@ package cz.cvut.fel.pjv.game.knightquest;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import java.util.logging.Logger;
 
-public class Orc extends Character{
+public class Orc extends Character {
+    private static final Logger logger = Logger.getLogger("Orc");
     public final int sizeX;
     public final int sizeY;
     private int direction = 1;
@@ -24,7 +26,7 @@ public class Orc extends Character{
     };
     private final Image deadImage = new Image("orcDead.png");
 
-    public Orc(int posX, int posY,int sizeX, int sizeY) {
+    public Orc(int posX, int posY, int sizeX, int sizeY) {
         super(posX, posY);
         this.sizeX = sizeX;
         this.sizeY = sizeY;
@@ -43,6 +45,9 @@ public class Orc extends Character{
     }
 
     public void setAlive(boolean alive) {
+        if (this.alive && !alive) {
+            logger.warning("Orc defeated at position: " + posX + ", " + posY);
+        }
         this.alive = alive;
     }
 

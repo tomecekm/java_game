@@ -2,8 +2,10 @@ package cz.cvut.fel.pjv.game.knightquest;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import java.util.logging.Logger;
 
 public class Demon extends Character {
+    private static final Logger logger = Logger.getLogger("Demon");
     public final int sizeX;
     public final int sizeY;
     private int frameIndex = 0;
@@ -16,6 +18,7 @@ public class Demon extends Character {
     private final long deadPhase2Duration = 1000;
     private final Image deadImage1 = new Image("demonDead.png");
     private final Image deadImage2 = new Image("demonDead2.png");
+    private boolean dissapear = false;
 
     int fireballX;
     int fireballY;
@@ -40,6 +43,9 @@ public class Demon extends Character {
 
     @Override
     public void spawn(GraphicsContext gc) {
+        if(dissapear){
+            return;
+        }
         if (!alive) {
             long elapsed = System.currentTimeMillis() - deathTime;
 
@@ -47,6 +53,9 @@ public class Demon extends Character {
                 gc.drawImage(deadImage1, posX, posY, sizeX, sizeY);
             } else if (elapsed < deadPhase1Duration + deadPhase2Duration) {
                 gc.drawImage(deadImage2, posX, posY, sizeX, sizeY);
+            }
+            else {
+                dissapear = true;
             }
             // po 1.5 sekundě se nezobrazí nic (zmizí)
             return;
@@ -69,6 +78,9 @@ public class Demon extends Character {
     }
 
     public void animate() {
+        if(dissapear){
+            return;
+        }
         if (!alive) return;
 
         long currentTime = System.nanoTime();
@@ -108,10 +120,16 @@ public class Demon extends Character {
     }
 
     public void hitByArrow() {
+        if(dissapear){
+            return;
+        }
         lives--;
+        logger.info("Demon hit by arrow. Lives remaining: " + lives);
+
         if (lives <= 0) {
             alive = false;
             deathTime = System.currentTimeMillis();
+            logger.info("Demon defeated at position: " + posX + ", " + posY);
         }
     }
 }

@@ -4,9 +4,10 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 import javafx.scene.text.Font;
-
+import java.util.logging.Logger;
 
 public class Inventory {
+    private static final Logger logger = Logger.getLogger("Inventory");
     private boolean visible = false;
     private final int slotCount = 3;
     private final int slotSize = 30;
@@ -62,6 +63,7 @@ public class Inventory {
         for (int i = 0; i < slotCount; i++) {
             if (slots[i] == null) {
                 slots[i] = item;
+                logger.info("Added " + item.getClass().getSimpleName() + " to inventory slot " + i);
                 return true;
             }
         }
@@ -80,6 +82,7 @@ public class Inventory {
     public void removeFirst(Class<?> itemType) {
         for (int i = 0; i < slotCount; i++) {
             if (slots[i] != null && slots[i].getClass().equals(itemType)) {
+                logger.info("Removed " + itemType.getSimpleName() + " from inventory slot " + i);
                 slots[i] = null;
                 return;
             }
@@ -96,6 +99,7 @@ public class Inventory {
             removeFirst(Web.class);
             removeFirst(Stick.class);
             add(new Bow(0, 0, 30, 30));
+            logger.info("Successfully crafted bow");
         }
     }
 

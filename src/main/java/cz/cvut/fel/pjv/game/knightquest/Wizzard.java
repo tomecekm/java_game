@@ -2,8 +2,10 @@ package cz.cvut.fel.pjv.game.knightquest;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import java.util.logging.Logger;
 
 public class Wizzard extends Character {
+    private static final Logger logger = Logger.getLogger("Wizzard");
     public final int sizeX = 50;
     public final int sizeY = 70;
     private int frameIndex = 0;
@@ -107,9 +109,12 @@ public class Wizzard extends Character {
 
     public void hitByArrow() {
         lives--;
+        logger.warning("Wizzard hit by arrow. Lives remaining: " + lives);
+
         if (lives <= 0) {
             alive = false;
             deathTime = System.currentTimeMillis();
+            logger.severe("Wizzard defeated at position: " + posX + ", " + posY);
         }
     }
 

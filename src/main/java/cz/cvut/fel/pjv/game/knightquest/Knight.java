@@ -6,6 +6,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.logging.Logger;
 
 public class Knight extends Character {
     private final int sizeX;
@@ -34,6 +35,7 @@ public class Knight extends Character {
     private int lastDirectionY = 0;
     private int arrowDirX;
     private int arrowDirY;
+    private static final Logger logger = Logger.getLogger("Knight");
 
     private Inventory inventory;
     public void setInventory(Inventory inventory) {
@@ -174,11 +176,13 @@ public class Knight extends Character {
     }
 
     public void hurt() {
+        logger.info("Knight hurt. Lives remaing: " + getLives());
         hurt = true;
         hurtStartTime = System.currentTimeMillis();
     }
 
     public void die(){
+        logger.severe("Knight died. Ending game...");
         isDead = true;
     }
 
@@ -244,10 +248,11 @@ public class Knight extends Character {
 
     public void shoot() {
         if(!inventory.containsItem(Bow.class)){
-            System.out.println("You can't shoot without a bow!");
+            logger.warning("Attempted to shoot without a bow");
             return;
          }
         if (!arrowActive) {
+            logger.info("Knight fired an arrow");
             arrowX = posX + sizeX / 2;
             arrowY = posY + sizeY / 2;
 
@@ -275,6 +280,7 @@ public class Knight extends Character {
                 arrowY < character.getPosY() + 50;
 
         if (hit) {
+            logger.info("Arrow hit a " + character.getClass().getSimpleName());
             arrowActive = false;
 
             if (character instanceof Orc orc) {

@@ -36,8 +36,8 @@ public class Level2 {
         endGC.fillText("YOU DID IT!", 240, 140);
 
         Button menuButton = new Button("Return to Main Menu");
-        KnightQuest.addAppearnce(menuButton);
-        KnightQuest.addHover(menuButton);
+        Tools.addAppearnce(menuButton);
+        Tools.addHover(menuButton);
         menuButton.setOnAction(e -> {
             try {
                 new KnightQuest().start(stage);

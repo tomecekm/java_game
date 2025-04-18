@@ -3,20 +3,18 @@ package cz.cvut.fel.pjv.game.knightquest;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.text.Font;
 import java.util.List;
-import javafx.scene.paint.Color;
+import java.util.logging.Logger;
 
 
-public class Chest extends Item{
+public class Chest extends Item {
     private final Image chest = new Image("chest.png");
     private final Image chestOpened = new Image("chest_opened.png");
-    private final Font myFont = Font.loadFont(getClass().getResourceAsStream("/yoster.ttf"), 13);
-    private int currentCharIndex = 0;
-    private long lastCharTime = 0;
     private boolean opened = false;
     private final List<Item> containedItems;
     private final boolean requiresKey;
+    private static final Logger logger = Logger.getLogger("Chest");
+    private boolean loggedOpen = false;  // flag to track if opening was logged
 
     public Chest(int spawnX, int spawnY, int sizeX, int sizeY, List<Item> containedItems, boolean requiresKey) {
         super(spawnX, spawnY, sizeX, sizeY);
@@ -36,8 +34,7 @@ public class Chest extends Item{
 
 
     public void update(GraphicsContext gc, Knight knight, Inventory inventory) {
-        if (opened || (knight.isCloseTo(this, KeyCode.E) &&
-                (!requiresKey || inventory.containsItem(Key.class)))) {
+        if (opened || (knight.isCloseTo(this, KeyCode.E) && (!requiresKey || inventory.containsItem(Key.class)))) {
             showOpened(gc);
 
             if (!opened && containedItems != null) {
@@ -46,11 +43,16 @@ public class Chest extends Item{
                 }
             }
 
+            if (!opened && !loggedOpen) {  // Log only on first opening
+                logger.info("Chest opened at position: " + getPosX() + ", " + getPosY());
+                loggedOpen = true;
+            }
+
             opened = true;
 
         } else {
             show(gc, spawnX, spawnY, sizeX, sizeY);
-        }
+            }
     }
 
 }

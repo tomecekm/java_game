@@ -11,6 +11,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.paint.Color;
 import javafx.scene.control.Button;
+import java.util.logging.Logger;
 
 
 import java.io.IOException;
@@ -22,6 +23,7 @@ public class KnightQuest extends Application {
     private final double windowHeight = 600;
     private final double windowWidth = 700;
     private final Canvas canvas = new Canvas(windowWidth, windowHeight);
+    private final Logger logger = Logger.getLogger("KnightQuest Menu");
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -49,25 +51,34 @@ public class KnightQuest extends Application {
         exitButton.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
         exitButton.setTranslateX(330);
         exitButton.setTranslateY(-270);
-        exitButton.setOnAction(e -> stage.close());
+        exitButton.setOnAction(e -> {
+            logger.info("Exit button clicked. Closing application");
+            stage.close();
+        });
 
         // Create Level1 button and its appearance
         Button level1 = new Button("Level 1");
-        addAppearnce(level1);
+        Tools.addAppearnce(level1);
         level1.setTranslateX(0);
         level1.setTranslateY(-100);
         level1.setOpacity(0.6);
-        addHover(level1);
-        level1.setOnAction(e -> new Level1().start(stage) );
+        Tools.addHover(level1);
+        level1.setOnAction(e ->{
+            logger.info("Level 1 button clicked. Starting Level 1...");
+            new Level1().start(stage);
+        });
 
         // Create Level2 button and its appearance
         Button level2 = new Button("Level 2");
-        addAppearnce(level2);
+        Tools.addAppearnce(level2);
         level2.setTranslateX(0);
         level2.setTranslateY(-40);
         level2.setOpacity(0.6);
-        addHover(level2);
-        level2.setOnAction(e -> new Level2().start(stage) );
+        Tools.addHover(level2);
+        level2.setOnAction(e -> {
+            logger.info("Level 2 button clicked. Starting Level 2...");
+            new Level2().start(stage);
+        } );
 
         StackPane root = new StackPane(canvas,level1,level2,exitButton);
         Scene scene = new Scene(root, windowWidth, windowHeight);
@@ -78,54 +89,7 @@ public class KnightQuest extends Application {
         stage.show();
     }
 
-    /**
-     * Add color, font etc.. to @param button
-     */
-    public static void addAppearnce(Button button){
-        button.setStyle(
-                "-fx-background-color: #71B3B7; " +
-                        "-fx-border-color: white; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-width: 2px; " +
-                        "-fx-border-radius: 20px; " +  // rounded the edges
-                        "-fx-background-radius: 20px; " +
-                        "-fx-text-fill: white; " +
-                        "-fx-font-family: 'Times New Roman'; " +
-                        "-fx-font-size: 20px; " +
-                        "-fx-padding: 10px 10px;"
 
-        );
-    }
-    /**
-     * Add hover effect to @param button
-     */
-    public static void addHover(Button button) {
-        button.setOnMouseEntered(e -> button.setStyle(
-                "-fx-background-color: #4A8A8F; " + // Darker blue while hover
-                        "-fx-border-color: white; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-width: 2px; " +
-                        "-fx-border-radius: 20px; " +
-                        "-fx-background-radius: 20px; " +
-                        "-fx-text-fill: white; " +
-                        "-fx-font-family: 'Times New Roman'; " +
-                        "-fx-font-size: 20px; " +
-                        "-fx-padding: 10px 10px;"
-        ));
-
-        button.setOnMouseExited(e -> button.setStyle(
-                "-fx-background-color: #71B3B7; " + // Original blue
-                        "-fx-border-color: white; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-width: 2px; " +
-                        "-fx-border-radius: 20px; " +
-                        "-fx-background-radius: 20px; " +
-                        "-fx-text-fill: white; " +
-                        "-fx-font-family: 'Times New Roman'; " +
-                        "-fx-font-size: 20px; " +
-                        "-fx-padding: 10px 10px;"
-        ));
-    }
 
     public static void main(String[] args) {
         launch();
