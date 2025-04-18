@@ -280,7 +280,6 @@ public class Knight extends Character {
                 arrowY < character.getPosY() + 50;
 
         if (hit) {
-            logger.info("Arrow hit a " + character.getClass().getSimpleName());
             arrowActive = false;
 
             if (character instanceof Orc orc) {

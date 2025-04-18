@@ -15,6 +15,7 @@ public class Wizzard extends Character {
     private boolean alive = true;
     private long deathTime = 0;
     private final long deathPhaseDuration = 500;
+    private boolean disappear = false;
     
     // Four death images instead of two
     private final Image[] deadImages = {
@@ -42,6 +43,9 @@ public class Wizzard extends Character {
 
     @Override
     public void spawn(GraphicsContext gc) {
+        if(disappear){
+            return;
+        }
         if (!alive) {
             long elapsed = System.currentTimeMillis() - deathTime;
             // Calculate which death image to show based on elapsed time
@@ -58,10 +62,6 @@ public class Wizzard extends Character {
         if (fireballActive) {
             gc.drawImage(fireball, fireballX, fireballY, 50, 20);
         }
-    }
-
-    public void setAlive(boolean alive) {
-        this.alive = alive;
     }
 
     public boolean isAlive() {
@@ -108,6 +108,9 @@ public class Wizzard extends Character {
     }
 
     public void hitByArrow() {
+        if(!alive || disappear){
+            return;
+        }
         lives--;
         logger.warning("Wizzard hit by arrow. Lives remaining: " + lives);
 
@@ -118,7 +121,4 @@ public class Wizzard extends Character {
         }
     }
 
-    public int getLives() {
-        return lives;
-    }
 }
