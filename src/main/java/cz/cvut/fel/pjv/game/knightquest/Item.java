@@ -2,6 +2,11 @@ package cz.cvut.fel.pjv.game.knightquest;
 
 import javafx.scene.canvas.GraphicsContext;
 
+/**
+ * Abstract base class for all collectible items in the Knight Quest game.
+ * Provides common functionality for position management and rendering.
+ * Parent class for items like Bow, Stick, Key, and Hearts.
+ */
 public abstract class Item {
 
     protected final int spawnX;

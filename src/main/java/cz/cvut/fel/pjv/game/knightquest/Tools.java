@@ -5,13 +5,17 @@ import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
+/**
+ * Utility class providing common game tools, messages, map data, and UI styling methods.
+ * Contains static resources and helper methods used across different game components.
+ */
 public class Tools {
     public static String princessMessage = "Press E to save princess";
     public static String chest1Message = "You found a key in a chest";
     public static String chest2Message = "You found a web and a stick in a chest, now you can create an BOW";
     public static String chest3Message = "You need a key to open this chest";
 
-
+    /** Level 1 collision map data. 1 represents walkable area, 0 represents collision */
     protected static final int[][] map1 = {
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
@@ -34,7 +38,7 @@ public class Tools {
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
     };
-
+    /** Level 2 collision map data. 1 represents walkable area, 0 represents collision */
     protected static final int[][] map2 = {
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
             {0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -61,7 +65,15 @@ public class Tools {
     private static int currentCharIndex = 0;
     private static long lastCharTime = 0;
     private static final Font messageFont = Font.loadFont(Tools.class.getResourceAsStream("/yoster.ttf"), 13);
-
+    /**
+     * Draws a message on screen that fades over time.
+     * Used for displaying temporary game notifications.
+     * @param gc Graphics context to draw on
+     * @param now Current time in nanoseconds
+     * @param message Message to display
+     * @param messageX X-coordinate for message
+     * @param messageY Y-coordinate for message
+     */
     public static void drawAnimatedMessage(GraphicsContext gc, long now, String message, int messageX, int messageY) {
         if (currentCharIndex < message.length()) {
             if (now - lastCharTime > 30_000_000) {
@@ -79,12 +91,10 @@ public class Tools {
         }
     }
 
-    public static void resetMessage() {
-        currentCharIndex = 0;
-    }
-
     /**
-     * Add color, font etc.. to @param button
+     * Applies standard button styling for game menus.
+     * Sets font, colors, and dimensions for consistent UI appearance.
+     * @param button The button to style
      */
     public static void addAppearnce(Button button){
         button.setStyle(
@@ -103,7 +113,9 @@ public class Tools {
     }
 
     /**
-     * Add hover effect to @param button
+     * Adds hover effect to buttons.
+     * Changes opacity when mouse enters/exits the button area.
+     * @param button The button to add hover effect to
      */
     public static void addHover(Button button) {
         button.setOnMouseEntered(e -> button.setStyle(

@@ -3,7 +3,10 @@ package cz.cvut.fel.pjv.game.knightquest;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
-
+/**
+ * Represents a key item that can be collected and used to unlock chests in the game.
+ * Renders using the key.png sprite.
+ */
 public class Key extends Item {
 
     private final Image image = new Image("key.png");

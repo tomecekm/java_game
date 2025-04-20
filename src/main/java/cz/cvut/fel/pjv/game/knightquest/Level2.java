@@ -24,6 +24,13 @@ public class Level2 {
      private final Image backgroundImage = new Image("menu.png");
     private final Font myFont = Font.loadFont(getClass().getResourceAsStream("/Heraldic Shadows.otf"), 80);
 
+    /**
+     * Displays the victory screen when the level is completed.
+     * Creates a new scene with a background image, victory message,
+     * and a button to return to the main menu.
+     *
+     * @param stage The primary stage to set the end screen scene on
+     */
     private void showEndScreen(Stage stage) {
         StackPane endRoot = new StackPane();
         Scene endScene = new Scene(endRoot, windowWidth, windowHeight);

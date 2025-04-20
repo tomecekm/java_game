@@ -3,6 +3,10 @@ package cz.cvut.fel.pjv.game.knightquest;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+/**
+ * Represents a stick item that can be collected and combined with a Web
+ * to craft a Bow for the knight's ranged attacks.
+ */
 public class Stick extends Item{
 
     private final Image image = new Image("stick.png");

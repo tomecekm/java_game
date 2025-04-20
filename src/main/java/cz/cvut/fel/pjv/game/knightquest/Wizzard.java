@@ -4,6 +4,10 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import java.util.logging.Logger;
 
+/**
+ * Represents a wizard enemy that can shoot fireballs and takes multiple hits to defeat.
+ * Features death animation and projectile attacks.
+ */
 public class Wizzard extends Character {
     private static final Logger logger = Logger.getLogger("Wizzard");
     public final int sizeX = 50;
@@ -41,6 +45,11 @@ public class Wizzard extends Character {
         super(spawnX, spawnY);
     }
 
+    /**
+     * Renders the wizard and its active fireball on screen.
+     * Shows different death animation frames when wizard is defeated.
+     * @param gc Graphics context to draw on
+     */
     @Override
     public void spawn(GraphicsContext gc) {
         if(disappear){
@@ -68,6 +77,10 @@ public class Wizzard extends Character {
         return alive;
     }
 
+    /**
+     * Updates wizard's animation frame and triggers fireball attack
+     * at specific animation frame.
+     */
     public void animate() {
         if (!alive) return;
 
@@ -83,6 +96,10 @@ public class Wizzard extends Character {
         }
     }
 
+    /**
+     * Initializes a new fireball attack from wizard's position.
+     * Only shoots if wizard is alive and no other fireball is active.
+     */
     public void shootFireball() {
         if (!alive) return;
 
@@ -91,6 +108,10 @@ public class Wizzard extends Character {
         fireballActive = true;
     }
 
+    /**
+     * Updates fireball position and checks if it should disappear.
+     * Deactivates fireball if wizard dies or fireball travels too far.
+     */
     public void updateFireball() {
         if (!alive) {
             fireballActive = false;
@@ -107,6 +128,10 @@ public class Wizzard extends Character {
         }
     }
 
+    /**
+     * Handles wizard taking damage from arrow hits.
+     * Reduces lives and triggers death sequence when lives reach zero.
+     */
     public void hitByArrow() {
         if(!alive || disappear){
             return;

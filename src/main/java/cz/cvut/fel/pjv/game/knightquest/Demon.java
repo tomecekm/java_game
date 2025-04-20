@@ -4,6 +4,11 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import java.util.logging.Logger;
 
+/**
+ * Represents a Demon enemy in the game that can shoot fireballs and has two lives.
+ * The Demon features flying animations, death animations, and can attack the player with fireballs.
+ * It takes two arrow hits to defeat and has a two-phase death animation before disappearing.
+ */
 public class Demon extends Character {
     private static final Logger logger = Logger.getLogger("Demon");
     public final int sizeX;
@@ -41,6 +46,14 @@ public class Demon extends Character {
         this.sizeY = sizeY;
     }
 
+    /**
+     * Renders the demon on the screen. Handles different visual states:
+     * - Normal state: Shows flying animation
+     * - Death state: Shows two-phase death animation
+     * - Disappeared state: Shows nothing
+     * Also renders active fireballs.
+     * @param gc GraphicsContext to draw on
+     */
     @Override
     public void spawn(GraphicsContext gc) {
         if(disappear){
@@ -77,6 +90,10 @@ public class Demon extends Character {
         return alive;
     }
 
+    /**
+     * Updates the demon's animation state and triggers fireball attacks.
+     * Fireball is shot at animation frame 3.
+     */
     public void animate() {
         if(disappear){
             return;
@@ -95,6 +112,10 @@ public class Demon extends Character {
         }
     }
 
+    /**
+     * Initiates a fireball attack from the demon's position.
+     * Fireball starts slightly to the left of the demon.
+     */
     public void shootFireball() {
         if (!alive) return;
 
@@ -103,6 +124,10 @@ public class Demon extends Character {
         fireballActive = true;
     }
 
+    /**
+     * Updates the fireball's position and checks if it should disappear.
+     * Fireball moves left at a constant speed and disappears after traveling 300 pixels.
+     */
     public void updateFireball() {
         if (!alive) {
             fireballActive = false;
@@ -119,6 +144,11 @@ public class Demon extends Character {
         }
     }
 
+    /**
+     * Handles the demon being hit by an arrow.
+     * Demon has 2 lives and dies after taking 2 hits.
+     * Logs hits and death events.
+     */
     public void hitByArrow() {
         if(!alive || disappear){
             return;
