@@ -35,6 +35,7 @@ public class Knight extends Character {
     private int lastDirectionY = 0;
     private int arrowDirX;
     private int arrowDirY;
+    private long lastUpdate = 0;
     private static final Logger logger = Logger.getLogger("Knight");
 
     private Inventory inventory;
@@ -90,6 +91,12 @@ public class Knight extends Character {
         }
 
     }
+    /**
+     * Checks if a position is walkable on the current map.
+     * @param x X coordinate to check
+     * @param y Y coordinate to check
+     * @return true if the position is walkable (tile value is 1)
+     */
     private boolean isWalkable(int x, int y) {
         int tileX = x / 30;
         int tileY = y / 30;
@@ -110,7 +117,12 @@ public class Knight extends Character {
         this.orc = orc;
     }
 
-    private long lastUpdate = 0;
+
+    /**
+     * Updates the knight's position and state based on current input and game state.
+     * Handles movement, animation frames, and arrow positioning.
+     * @param now Current time in nanoseconds, used for animation timing
+     */
     public void update(long now) {
         if (isDead) return;
         boolean moving = false;
@@ -169,6 +181,12 @@ public class Knight extends Character {
 
     }
 
+    /**
+     * Checks if the knight is within interaction distance of an item.
+     * @param item The item to check distance to
+     * @param keycode The key that must be pressed for interaction
+     * @return true if the knight is close enough and the specified key is pressed
+     */
     public boolean isCloseTo(Item item, KeyCode keycode){
         int x = Math.abs(posX - item.getPosX());
         int y = Math.abs(posY - item.getPosY());
@@ -186,6 +204,16 @@ public class Knight extends Character {
         isDead = true;
     }
 
+    /**
+     * Checks if two rectangles (hitboxes) will collide.
+     * @param x First rectangle's X coordinate
+     * @param y First rectangle's Y coordinate
+     * @param otherX Second rectangle's X coordinate
+     * @param otherY Second rectangle's Y coordinate
+     * @param otherWidth Second rectangle's width
+     * @param otherHeight Second rectangle's height
+     * @return true if the rectangles overlap
+     */
     private boolean willCollide(int x, int y, int otherX, int otherY, int otherWidth, int otherHeight) {
         return x + sizeX > otherX &&
                 x < otherX + otherWidth &&
@@ -193,6 +221,13 @@ public class Knight extends Character {
                 y < otherY + otherHeight;
     }
 
+    /**
+     * Checks if the knight has died and handles game over state.
+     * @param gc GraphicsContext to draw game over screen
+     * @param w Window width
+     * @param h Window height
+     * @return true if game should end due to knight's death
+     */
     public boolean death(GraphicsContext gc, double w, double h) {
         if (lives <= 0) {
             if (!isDead) {
@@ -207,6 +242,11 @@ public class Knight extends Character {
         return false;
     }
 
+    /**
+     * Handles collision between the knight and other characters (enemies).
+     * Reduces knight's lives if collision occurs and enough time has passed since last hit.
+     * @param character The character to check collision with
+     */
     public void handleCollision(Character character) {
         if (character instanceof Orc orc && !orc.isAlive()) return;
         if (character instanceof Demon demon && !demon.isAlive()) return;
@@ -226,6 +266,14 @@ public class Knight extends Character {
         return lives;
     }
 
+    /**
+     * Handles collision between the knight and demon's fireball.
+     * @param fireballX X coordinate of the fireball
+     * @param fireballY Y coordinate of the fireball
+     * @param fireballWidth Width of the fireball hitbox
+     * @param fireballHeight Height of the fireball hitbox
+     * @param demonAlive Whether the demon that shot the fireball is still alive
+     */
     public void handleFireballCollision(int fireballX, int fireballY, int fireballWidth, int fireballHeight, boolean demonAlive) {
         if (isDead || !demonAlive) return;
 
@@ -246,6 +294,10 @@ public class Knight extends Character {
         }
     }
 
+    /**
+     * Makes the knight shoot an arrow in the last moved direction.
+     * Only works if the knight has a bow in their inventory.
+     */
     public void shoot() {
         if(!inventory.containsItem(Bow.class)){
             logger.warning("Attempted to shoot without a bow");
@@ -268,6 +320,10 @@ public class Knight extends Character {
         }
     }
 
+    /**
+     * Handles collision between the knight's arrow and other characters.
+     * @param character The character to check arrow collision with
+     */
     public void handleArrowCollision(Character character) {
         if (!arrowActive || character == null) return;
 
@@ -294,6 +350,11 @@ public class Knight extends Character {
 
     private final int PRINCESS_INTERACTION_DISTANCE = 80;
     
+    /**
+     * Checks if the game should end based on knight's proximity to princess.
+     * @param princess The princess character to check distance to
+     * @return true if knight is close enough to princess and E key is pressed
+     */
     public boolean endGame(Princess princess) {
         int distanceX = Math.abs(posX - princess.getPosX());
         int distanceY = Math.abs(posY - princess.getPosY());
@@ -304,7 +365,9 @@ public class Knight extends Character {
     }
 
 
-
+    /**
+     * For testing purposes only.
+     */
     public void mocHurt() {
         if (lives > 0) {
             lives--;
