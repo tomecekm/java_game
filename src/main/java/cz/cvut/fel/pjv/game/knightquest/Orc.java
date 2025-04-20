@@ -12,7 +12,7 @@ public class Orc extends Character {
     private int frameIndex = 0;
     private long lastFrameTime = 0;
     private final double speed = 0.7;
-    private double posXdouble;
+    protected double posXdouble;
     private final long frameDuration = 450_000_000;
     private Image[] walkFrames;
     private boolean alive = true;

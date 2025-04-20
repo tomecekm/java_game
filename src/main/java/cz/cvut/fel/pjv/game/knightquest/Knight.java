@@ -54,7 +54,7 @@ public class Knight extends Character {
     };
 
     private int frameIndex = 0;
-    protected final Set<KeyCode> pressedKeys = new HashSet<>();
+    protected final Set<KeyCode> pressedKeys = new HashSet<>(); // for storing pressed keys
 
     public Knight(int posX, int posY, int sizeX, int sizeY, String backgroundPath, int level) {
         super(posX, posY);
@@ -301,6 +301,18 @@ public class Knight extends Character {
         return distanceX <= PRINCESS_INTERACTION_DISTANCE &&
                distanceY <= PRINCESS_INTERACTION_DISTANCE && 
                pressedKeys.contains(KeyCode.E);
+    }
+
+
+
+    public void mocHurt() {
+        if (lives > 0) {
+            lives--;
+            hurt();
+        }
+        if (lives <= 0) {
+            die();
+        }
     }
 }
 

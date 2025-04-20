@@ -16,8 +16,8 @@ public class Inventory {
     private final int y = 50;
     private final int createButtonW = 90;
     private final int createButtonH = 25;
-    private final int createButtonX = 200 + ((slotSize + padding) * slotCount - createButtonW) / 2;
-    private final int createButtonY = 10;
+    protected final int createButtonX = 200 + ((slotSize + padding) * slotCount - createButtonW) / 2;
+    protected final int createButtonY = 10;
 
     private final Item[] slots = new Item[slotCount];
 

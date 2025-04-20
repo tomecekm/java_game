@@ -12,8 +12,6 @@ import javafx.stage.Stage;
 import javafx.scene.paint.Color;
 import javafx.scene.control.Button;
 import java.util.logging.Logger;
-
-
 import java.io.IOException;
 
 public class KnightQuest extends Application {

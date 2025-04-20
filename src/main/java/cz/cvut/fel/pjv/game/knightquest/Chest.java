@@ -10,7 +10,7 @@ import java.util.logging.Logger;
 public class Chest extends Item {
     private final Image chest = new Image("chest.png");
     private final Image chestOpened = new Image("chest_opened.png");
-    private boolean opened = false;
+    protected boolean opened = false;
     private final List<Item> containedItems;
     private final boolean requiresKey;
     private static final Logger logger = Logger.getLogger("Chest");
@@ -55,4 +55,7 @@ public class Chest extends Item {
             }
     }
 
+    public boolean isOpened() {
+        return opened;
+    }
 }
