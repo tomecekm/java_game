@@ -177,6 +177,13 @@ public class Knight extends Character {
             if (arrowX < 0 || arrowX > 900 || arrowY < 0 || arrowY > 600) {
                 arrowActive = false;
             }
+
+            // Check if the arrow hits a wall by checking a point slightly ahead in its path
+            int checkX = arrowX + arrowDirX * 5;
+            int checkY = arrowY + arrowDirY * 5;
+            if (!isWalkable(checkX, checkY)) {
+                arrowActive = false;
+            }
         }
 
     }
@@ -337,6 +344,7 @@ public class Knight extends Character {
 
         if (hit) {
             arrowActive = false;
+
 
             if (character instanceof Orc orc) {
                 orc.setAlive(false);
