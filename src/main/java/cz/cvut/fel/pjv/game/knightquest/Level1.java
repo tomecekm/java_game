@@ -84,17 +84,17 @@ public class Level1 {
                     Hearts.stopPulseEffect();
                     this.stop();
                     GameProgress progress = GameProgress.loadProgress();
-                    progress.setLevel1Completed();  // Uložíme dokončení levelu
+                    progress.setLevel1Completed();
                     new Level2().start(stage);
                     return;
                 }
 
-                /*// Draw transition hint when knight is near the area
+                // Draw transition hint when knight is near the area
                 if (knight.getPosX() >= TRANSITION_X && knight.getPosY() <= TRANSITION_Y) {
                     window.setFill(javafx.scene.paint.Color.WHITE);
                     window.setFont(new javafx.scene.text.Font(14));
                     window.fillText("Press 'E' to enter Level 2", TRANSITION_X - 100, TRANSITION_Y + 20);
-                }*/
+                }
                 orc.spawn(window);
                 orc.move(55,550,280);
 
