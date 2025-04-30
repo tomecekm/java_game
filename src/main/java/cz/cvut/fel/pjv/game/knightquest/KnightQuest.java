@@ -13,6 +13,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.Button;
 import java.util.logging.Logger;
 import java.io.IOException;
+import javafx.scene.control.Tooltip;
 
 public class KnightQuest extends Application {
     private final Image backgroundImage = new Image("menu.png");
@@ -66,17 +67,31 @@ public class KnightQuest extends Application {
             new Level1().start(stage);
         });
 
+        // Načteme postup hry
+        GameProgress progress = GameProgress.loadProgress();
+
         // Create Level2 button and its appearance
         Button level2 = new Button("Level 2");
         Tools.addAppearnce(level2);
         level2.setTranslateX(0);
         level2.setTranslateY(-40);
-        level2.setOpacity(0.6);
-        Tools.addHover(level2);
+        
+        if (!progress.isLevel1Completed()) {
+            level2.setDisable(true);  // Zakážeme tlačítko
+            level2.setOpacity(0.3);   // Vizuálně znázorníme že je nedostupné
+            
+            // Přidáme tooltip s informací
+            Tooltip tooltip = new Tooltip("Complete Level 1 first!");
+            level2.setTooltip(tooltip);
+        } else {
+            level2.setOpacity(0.6);
+            Tools.addHover(level2);
+        }
+
         level2.setOnAction(e -> {
             logger.info("Level 2 button clicked. Starting Level 2...");
             new Level2().start(stage);
-        } );
+        });
 
         StackPane root = new StackPane(canvas,level1,level2,exitButton);
         Scene scene = new Scene(root, windowWidth, windowHeight);

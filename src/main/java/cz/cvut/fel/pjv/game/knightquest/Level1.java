@@ -81,7 +81,10 @@ public class Level1 {
 
                 // Add level transition check
                 if (checkLevelTransition(knight)) {
+                    Hearts.stopPulseEffect();
                     this.stop();
+                    GameProgress progress = GameProgress.loadProgress();
+                    progress.setLevel1Completed();  // Uložíme dokončení levelu
                     new Level2().start(stage);
                     return;
                 }

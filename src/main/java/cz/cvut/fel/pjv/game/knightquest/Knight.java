@@ -242,7 +242,7 @@ public class Knight extends Character {
                 deathTime = System.currentTimeMillis();
             }
             if (System.currentTimeMillis() - deathTime > 1000) {
-                Hearts.displayGameOver(gc);
+                //Tools.displayGameOver(gc);
                 return true;
             }
         }

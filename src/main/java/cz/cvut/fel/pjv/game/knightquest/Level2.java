@@ -70,7 +70,7 @@ public class Level2 {
         stage.setResizable(false);
         stage.show();
 
-        Knight knight = new Knight(763,500,40,45,"mapLevel2.png",2);
+        Knight knight = new Knight(763, 500, 40, 45, "mapLevel2.png", 2);
         Inventory inventory = new Inventory();
         inventory.add(new Bow(0, 0, 30, 30));
         knight.setInventory(inventory);

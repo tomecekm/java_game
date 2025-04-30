@@ -4,6 +4,11 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
+import java.io.IOException;
+import java.util.logging.Logger;
 
 /**
  * Utility class providing common game tools, messages, map data, and UI styling methods.
@@ -145,5 +150,35 @@ public class Tools {
         ));
     }
 
+    private static final Logger logger = Logger.getLogger(Tools.class.getName());
 
+    /**
+     * Displays the game over screen when the player dies.
+     * Uses a custom font (yoster.ttf) to render "GAME OVER" text centered on the screen.
+     * @param gc GraphicsContext to draw on
+     * @param stage The primary stage for menu transition
+     */
+    public static void displayGameOver(GraphicsContext gc,Stage stage) {
+        Font yoster = Font.loadFont(Tools.class.getResourceAsStream("/yoster.ttf"), 80);
+        gc.setFont(yoster);
+        gc.fillText("GAME OVER", 200, 200);
+        
+        Button menuButton = new Button("Return to Main Menu");
+        Tools.addAppearnce(menuButton);
+        Tools.addHover(menuButton);
+        menuButton.setTranslateX(350);
+        menuButton.setTranslateY(200);
+        menuButton.setOnAction(e -> {
+            try {
+                new KnightQuest().start(stage);
+            } catch (IOException ex) {
+                logger.severe("Failed to return to menu: " + ex.getMessage());
+            }
+        });
+
+        // Získání současné scény a root pane
+        Scene currentScene = stage.getScene();
+        StackPane root = (StackPane) currentScene.getRoot();
+        root.getChildren().add(menuButton);
+    }
 }

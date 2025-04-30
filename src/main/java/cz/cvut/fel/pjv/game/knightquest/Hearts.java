@@ -24,7 +24,9 @@ public class Hearts extends Item {
             startPulseEffect();
         }
     }
-
+    /**
+    * Start a thread that makes the hearts pulse.
+     */
     private void startPulseEffect() {
         isPulsing = true;
         pulseThread = new Thread(() -> {
@@ -88,19 +90,7 @@ public class Hearts extends Item {
         }
         gc.setGlobalAlpha(1.0); // Vrátíme průhlednost na normál
     }
-
-    /**
-     * Displays the game over screen when the player dies.
-     * Uses a custom font (yoster.ttf) to render "GAME OVER" text centered on the screen.
-     *
-     * @param gc GraphicsContext to draw on
-     */
-    public static void displayGameOver(GraphicsContext gc) {
-        Font yoster = Font.loadFont(Hearts.class.getResourceAsStream("/yoster.ttf"), 80);
-        gc.setFont(yoster);
-        gc.fillText("GAME OVER", 200, 200);
-    }
-
+    
     public static void stopPulseEffect() {
         isPulsing = false;
         if (pulseThread != null) {
