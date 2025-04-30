@@ -3,6 +3,7 @@ package cz.cvut.fel.pjv.game.knightquest;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
+import java.util.logging.Logger;
 
 /**
  * Represents a heart icon in the game's health system.
@@ -11,9 +12,48 @@ import javafx.scene.text.Font;
  */
 public class Hearts extends Item {
     private final Image heartImage = new Image("heart.png");
+    private static boolean isPulsing = false;
+    private static Thread pulseThread;
+    private static double opacity = 1.0;
+    private static final Logger logger = Logger.getLogger("Hearts");
 
-    public Hearts(int spawnX, int spawnY, int sizeX, int sizeY) {
-        super(spawnX, spawnY, sizeX, sizeY);
+    public Hearts(int posX, int posY, int sizeX, int sizeY) {
+        super(posX, posY, sizeX, sizeY);
+        // Spustíme pulzující vlákno pouze jednou při vytvoření prvního srdíčka
+        if (pulseThread == null) {
+            startPulseEffect();
+        }
+    }
+
+    private void startPulseEffect() {
+        isPulsing = true;
+        pulseThread = new Thread(() -> {
+            boolean increasing = false;
+            while (isPulsing) {
+                try {
+                    if (increasing) {
+                        opacity += 0.1;
+                        if (opacity >= 1.0) {
+                            opacity = 1.0;
+                            increasing = false;
+                        }
+                    } else {
+                        opacity -= 0.1;
+                        if (opacity <= 0.3) {
+                            opacity = 0.3;
+                            increasing = true;
+                        }
+                    }
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+        });
+        pulseThread.setDaemon(true);
+        pulseThread.start();
+        logger.info("Heart pulse effect thread started");
     }
 
     /**
@@ -41,10 +81,12 @@ public class Hearts extends Item {
      * @param canvasHeight Height of the game canvas
      */
     public static void renderLives(GraphicsContext gc, Hearts[] hearts, int lives, double canvasWidth, double canvasHeight) {
+        gc.setGlobalAlpha(opacity);
         for (int i = 0; i < lives && i < hearts.length; i++) {
             Hearts heart = hearts[i];
             heart.show(gc, heart.spawnX, heart.spawnY, heart.sizeX, heart.sizeY);
         }
+        gc.setGlobalAlpha(1.0); // Vrátíme průhlednost na normál
     }
 
     /**
@@ -57,5 +99,12 @@ public class Hearts extends Item {
         Font yoster = Font.loadFont(Hearts.class.getResourceAsStream("/yoster.ttf"), 80);
         gc.setFont(yoster);
         gc.fillText("GAME OVER", 200, 200);
+    }
+
+    public static void stopPulseEffect() {
+        isPulsing = false;
+        if (pulseThread != null) {
+            pulseThread.interrupt();
+        }
     }
 }

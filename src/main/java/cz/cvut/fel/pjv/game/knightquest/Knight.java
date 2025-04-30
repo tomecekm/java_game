@@ -159,7 +159,7 @@ public class Knight extends Character {
             posY = newY;
         }
 
-        // If knight is moving, every 100ms update his frameIndex -> create animation of walking
+        // If knight is moving, every 100 ms update his frameIndex -> create animation of walking
         if (moving) {
             if (now - lastUpdate >= 100_000_000){
                 frameIndex = (frameIndex + 1) % walkFrames.length;
