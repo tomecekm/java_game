@@ -19,7 +19,6 @@ public class Level1 {
     // Add constants for the transition area
     private final int TRANSITION_X = 760;
     private final int TRANSITION_Y = 50;
-    private final int TRANSITION_AREA = 50;
 
     private boolean checkLevelTransition(Knight knight) {
         return knight.getPosX() >= TRANSITION_X && 

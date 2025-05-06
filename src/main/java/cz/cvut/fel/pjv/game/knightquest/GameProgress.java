@@ -30,7 +30,7 @@ public class GameProgress {
      * Saves the current game progress to a file.
      */
     private void saveProgress() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_FILE))) {
+        try (FileWriter writer = new FileWriter(SAVE_FILE)) {
             writer.write("Level 1: " + (level1Completed ? "COMPLETED" : "NOT COMPLETED"));
             logger.info("Game progress saved successfully");
         } catch (IOException e) {
