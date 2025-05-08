@@ -154,20 +154,23 @@ public class Tools {
 
     /**
      * Displays the game over screen when the player dies.
-     * Uses a custom font (yoster.ttf) to render "GAME OVER" text centered on the screen.
+     * Shows "GAME OVER" text and buttons to return to menu or restart the level.
      * @param gc GraphicsContext to draw on
      * @param stage The primary stage for menu transition
+     * @param levelNumber Current level number to restart if needed
      */
-    public static void displayGameOver(GraphicsContext gc,Stage stage) {
+    public static void displayGameOver(GraphicsContext gc, Stage stage, int levelNumber) {
         Font yoster = Font.loadFont(Tools.class.getResourceAsStream("/yoster.ttf"), 80);
         gc.setFont(yoster);
-        gc.fillText("GAME OVER", 200, 200);
+        gc.setFill(Color.LIGHTBLUE);
+        gc.fillText("GAME OVER", 220, 200);
         
+        // Return to menu button
         Button menuButton = new Button("Return to Main Menu");
-        Tools.addAppearnce(menuButton);
-        Tools.addHover(menuButton);
-        menuButton.setTranslateX(350);
-        menuButton.setTranslateY(200);
+        addAppearnce(menuButton);
+        addHover(menuButton);
+        menuButton.setTranslateX(0);
+        menuButton.setTranslateY(50);
         menuButton.setOnAction(e -> {
             try {
                 new KnightQuest().start(stage);
@@ -175,10 +178,28 @@ public class Tools {
                 logger.severe("Failed to return to menu: " + ex.getMessage());
             }
         });
+        
+        // Play again button
+        Button playAgainButton = new Button("Play Again");
+        addAppearnce(playAgainButton);
+        addHover(playAgainButton);
+        playAgainButton.setTranslateX(0);
+        playAgainButton.setTranslateY(-20);
+        playAgainButton.setOnAction(e -> {
+            try {
+                if (levelNumber == 1) {
+                    new Level1().start(stage);
+                } else if (levelNumber == 2) {
+                    new Level2().start(stage);
+                }
+            } catch (Exception ex) {
+                logger.severe("Failed to restart level: " + ex.getMessage());
+            }
+        });
 
-        // Získání současné scény a root pane
+        // Get current scene and root pane
         Scene currentScene = stage.getScene();
         StackPane root = (StackPane) currentScene.getRoot();
-        root.getChildren().add(menuButton);
+        root.getChildren().addAll(menuButton, playAgainButton);
     }
 }

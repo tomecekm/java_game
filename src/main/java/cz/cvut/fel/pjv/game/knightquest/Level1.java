@@ -113,7 +113,7 @@ public class Level1 {
                 knight.handleCollision(demon);
                 knight.handleArrowCollision(orc);
                 knight.handleArrowCollision(demon);
-                if (knight.death(window, windowWidth, windowWidth)) {
+                if (knight.death(window, windowWidth, windowHeight, 1)) {
                     this.stop();
                 }
 

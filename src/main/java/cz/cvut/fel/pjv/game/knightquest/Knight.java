@@ -4,11 +4,13 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Logger;
 
-public class Knight extends Character {
+public class  Knight extends Character {
     private final int sizeX;
     private final int sizeY;
     private final Image background;
@@ -117,7 +119,6 @@ public class Knight extends Character {
         this.orc = orc;
     }
 
-
     /**
      * Updates the knight's position and state based on current input and game state.
      * Handles movement, animation frames, and arrow positioning.
@@ -177,13 +178,6 @@ public class Knight extends Character {
             if (arrowX < 0 || arrowX > 900 || arrowY < 0 || arrowY > 600) {
                 arrowActive = false;
             }
-
-            // Check if the arrow hits a wall by checking a point slightly ahead in its path
-            int checkX = arrowX + arrowDirX * 5;
-            int checkY = arrowY + arrowDirY * 5;
-            if (!isWalkable(checkX, checkY)) {
-                arrowActive = false;
-            }
         }
 
     }
@@ -233,16 +227,17 @@ public class Knight extends Character {
      * @param gc GraphicsContext to draw game over screen
      * @param w Window width
      * @param h Window height
+     * @param levelNumber Current level number
      * @return true if game should end due to knight's death
      */
-    public boolean death(GraphicsContext gc, double w, double h) {
+    public boolean death(GraphicsContext gc, double w, double h, int levelNumber) {
         if (lives <= 0) {
             if (!isDead) {
                 die();
                 deathTime = System.currentTimeMillis();
             }
             if (System.currentTimeMillis() - deathTime > 1000) {
-                //Tools.displayGameOver(gc);
+                Tools.displayGameOver(gc, (Stage) gc.getCanvas().getScene().getWindow(), levelNumber);
                 return true;
             }
         }
@@ -357,7 +352,7 @@ public class Knight extends Character {
     }
 
     private final int PRINCESS_INTERACTION_DISTANCE = 80;
-    
+
     /**
      * Checks if the game should end based on knight's proximity to princess.
      * @param princess The princess character to check distance to
@@ -368,7 +363,7 @@ public class Knight extends Character {
         int distanceY = Math.abs(posY - princess.getPosY());
 
         return distanceX <= PRINCESS_INTERACTION_DISTANCE &&
-               distanceY <= PRINCESS_INTERACTION_DISTANCE && 
+               distanceY <= PRINCESS_INTERACTION_DISTANCE &&
                pressedKeys.contains(KeyCode.E);
     }
 

@@ -157,7 +157,7 @@ public class Level2 {
                 princess.spawn(window);
 
                 Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
-                if (knight.death(window, windowWidth, windowWidth)) {
+                if (knight.death(window, windowWidth, windowHeight, 2)) {
                     this.stop();
                 }
 
