@@ -23,7 +23,7 @@ class GameLogicTest {
 
     @BeforeEach
     void setUp() {
-        knight = new Knight(100, 100, 40, 45, "mapLevel1.png", 1);
+        knight = new Knight(100, 100, 40, 45, 1);
         orc = new Orc(200, 200, 53, 37);
         demon = new Demon(300, 300, 65, 50);
         inventory = new Inventory();

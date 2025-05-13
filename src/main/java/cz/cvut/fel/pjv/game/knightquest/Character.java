@@ -48,7 +48,7 @@ public abstract class Character {
     public boolean isColliding(Character other) {
         int xDiff = Math.abs(this.getPosX() - other.getPosX());
         int yDiff = Math.abs(this.getPosY() - other.getPosY());
-        return xDiff < 50 && yDiff < 50;
+        return xDiff < 60 && yDiff < 60;
     }
 
     /**

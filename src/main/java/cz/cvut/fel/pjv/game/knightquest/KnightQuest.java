@@ -13,7 +13,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.Button;
 import java.util.logging.Logger;
 import java.io.IOException;
-import javafx.scene.control.Tooltip;
 
 public class KnightQuest extends Application {
     private final Image backgroundImage = new Image("menu.png");
@@ -35,7 +34,7 @@ public class KnightQuest extends Application {
         text.setFont(myFont);
         text.fillText("Knights Quest", 150, 150);
 
-        Knight knight = new Knight(50,395,95,110,"menu.png",1);
+        Knight knight = new Knight(50,395,95,110,1);
         knight.spawn(window);
 
         Princess princess = new Princess(170,390, 80, 120);
@@ -45,50 +44,48 @@ public class KnightQuest extends Application {
         ImageView exit = new ImageView(exitImage);
         exit.setFitHeight(30);
         exit.setFitWidth(30);
-         Button exitButton = new Button();
-         exitButton.setGraphic(exit);
+        Button exitButton = new Button();
+        exitButton.setGraphic(exit);
         exitButton.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
         exitButton.setTranslateX(330);
         exitButton.setTranslateY(-270);
-        exitButton.setOnAction(e -> {
+        exitButton.setOnAction(_ -> {
             logger.info("Exit button clicked. Closing application");
             stage.close();
         });
 
         // Create Level1 button and its appearance
         Button level1 = new Button("Level 1");
-        Tools.addAppearnce(level1);
+        Tools.addAppearance(level1);
         level1.setTranslateX(0);
         level1.setTranslateY(-100);
         level1.setOpacity(0.6);
         Tools.addHover(level1);
-        level1.setOnAction(e ->{
+        level1.setOnAction(_ ->{
             logger.info("Level 1 button clicked. Starting Level 1...");
             new Level1().start(stage);
         });
 
-        // Načteme postup hry
+        // Load game progress
         GameProgress progress = GameProgress.loadProgress();
 
         // Create Level2 button and its appearance
         Button level2 = new Button("Level 2");
-        Tools.addAppearnce(level2);
+        Tools.addAppearance(level2);
         level2.setTranslateX(0);
         level2.setTranslateY(-40);
         
         if (!progress.isLevel1Completed()) {
-            level2.setDisable(true);  // Zakážeme tlačítko
-            level2.setOpacity(0.3);   // Vizuálně znázorníme že je nedostupné
+            level2.setDisable(true);
+            level2.setOpacity(0.3);
             
-            // Přidáme tooltip s informací
-            Tooltip tooltip = new Tooltip("Complete Level 1 first!");
-            level2.setTooltip(tooltip);
+
         } else {
             level2.setOpacity(0.6);
             Tools.addHover(level2);
         }
 
-        level2.setOnAction(e -> {
+        level2.setOnAction(_ -> {
             logger.info("Level 2 button clicked. Starting Level 2...");
             new Level2().start(stage);
         });

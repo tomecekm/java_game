@@ -16,9 +16,6 @@ import java.util.logging.Logger;
  */
 public class Tools {
     public static String princessMessage = "Press E to save princess";
-    public static String chest1Message = "You found a key in a chest";
-    public static String chest2Message = "You found a web and a stick in a chest, now you can create an BOW";
-    public static String chest3Message = "You need a key to open this chest";
 
     /** Level 1 collision map data. 1 represents walkable area, 0 represents collision */
     protected static final int[][] map1 = {
@@ -76,8 +73,8 @@ public class Tools {
      * @param gc Graphics context to draw on
      * @param now Current time in nanoseconds
      * @param message Message to display
-     * @param messageX X-coordinate for message
-     * @param messageY Y-coordinate for message
+     * @param messageX X-coordinate for a message
+     * @param messageY Y-coordinate for a message
      */
     public static void drawAnimatedMessage(GraphicsContext gc, long now, String message, int messageX, int messageY) {
         if (currentCharIndex < message.length()) {
@@ -101,7 +98,7 @@ public class Tools {
      * Sets font, colors, and dimensions for consistent UI appearance.
      * @param button The button to style
      */
-    public static void addAppearnce(Button button){
+    public static void addAppearance(Button button){
         button.setStyle(
                 "-fx-background-color: #71B3B7; " +
                         "-fx-border-color: white; " +
@@ -123,7 +120,7 @@ public class Tools {
      * @param button The button to add hover effect to
      */
     public static void addHover(Button button) {
-        button.setOnMouseEntered(e -> button.setStyle(
+        button.setOnMouseEntered(_ -> button.setStyle(
                 "-fx-background-color: #4A8A8F; " + // Darker blue while hover
                         "-fx-border-color: white; " +
                         "-fx-font-weight: bold; " +
@@ -136,7 +133,7 @@ public class Tools {
                         "-fx-padding: 10px 10px;"
         ));
 
-        button.setOnMouseExited(e -> button.setStyle(
+        button.setOnMouseExited(_ -> button.setStyle(
                 "-fx-background-color: #71B3B7; " + // Original blue
                         "-fx-border-color: white; " +
                         "-fx-font-weight: bold; " +
@@ -154,7 +151,7 @@ public class Tools {
 
     /**
      * Displays the game over screen when the player dies.
-     * Shows "GAME OVER" text and buttons to return to menu or restart the level.
+     * Shows "GAME OVER" text and buttons to return to a menu or restart the level.
      * @param gc GraphicsContext to draw on
      * @param stage The primary stage for menu transition
      * @param levelNumber Current level number to restart if needed
@@ -167,11 +164,11 @@ public class Tools {
         
         // Return to menu button
         Button menuButton = new Button("Return to Main Menu");
-        addAppearnce(menuButton);
+        addAppearance(menuButton);
         addHover(menuButton);
         menuButton.setTranslateX(0);
         menuButton.setTranslateY(50);
-        menuButton.setOnAction(e -> {
+        menuButton.setOnAction(_ -> {
             try {
                 new KnightQuest().start(stage);
             } catch (IOException ex) {
@@ -181,11 +178,11 @@ public class Tools {
         
         // Play again button
         Button playAgainButton = new Button("Play Again");
-        addAppearnce(playAgainButton);
+        addAppearance(playAgainButton);
         addHover(playAgainButton);
         playAgainButton.setTranslateX(0);
         playAgainButton.setTranslateY(-20);
-        playAgainButton.setOnAction(e -> {
+        playAgainButton.setOnAction(_ -> {
             try {
                 if (levelNumber == 1) {
                     new Level1().start(stage);

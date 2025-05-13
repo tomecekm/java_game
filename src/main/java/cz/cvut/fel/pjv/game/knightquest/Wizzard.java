@@ -19,7 +19,6 @@ public class Wizzard extends Character {
     private boolean alive = true;
     private long deathTime = 0;
     private final long deathPhaseDuration = 500;
-    private boolean disappear = false;
     
     // Four death images instead of two
     private final Image[] deadImages = {
@@ -47,14 +46,11 @@ public class Wizzard extends Character {
 
     /**
      * Renders the wizard and its active fireball on screen.
-     * Shows different death animation frames when wizard is defeated.
+     * Shows different death animation frames when the wizard is defeated.
      * @param gc Graphics context to draw on
      */
     @Override
     public void spawn(GraphicsContext gc) {
-        if(disappear){
-            return;
-        }
         if (!alive) {
             long elapsed = System.currentTimeMillis() - deathTime;
             // Calculate which death image to show based on elapsed time
@@ -121,7 +117,7 @@ public class Wizzard extends Character {
         if (fireballActive) {
             fireballX -= fireballSpeed;
 
-            // disappear after certain distance
+            // disappear after a certain distance
             if (fireballX < posX - 250) {
                 fireballActive = false;
             }
@@ -130,10 +126,10 @@ public class Wizzard extends Character {
 
     /**
      * Handles wizard taking damage from arrow hits.
-     * Reduces lives and triggers death sequence when lives reach zero.
+     * Reduces lives and triggers a death sequence when lives reach zero.
      */
     public void hitByArrow() {
-        if(!alive || disappear){
+        if(!alive){
             return;
         }
         lives--;

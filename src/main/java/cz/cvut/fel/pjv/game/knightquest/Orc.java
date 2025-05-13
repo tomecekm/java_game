@@ -78,14 +78,14 @@ public class Orc extends Character {
     public void move(int border1, int border2, int borderY) {
         if(!alive) return;
 
-            posXdouble += direction * speed;
-            posX = (int) posXdouble;
-            posY = borderY;
+        posXdouble += direction * speed;
+        posX = (int) posXdouble;
+        posY = borderY;
 
-            if (posX <= border1 || posX >= border2) {
-                direction *= -1;
-                walkFrames = (direction == 1) ? walkRightFrames : walkLeftFrames;
-            }
+        if (posX <= border1 || posX >= border2) {
+            direction *= -1;
+            walkFrames = (direction == 1) ? walkRightFrames : walkLeftFrames;
+        }
         long currentTime = System.nanoTime();
         if (currentTime - lastFrameTime > frameDuration) {
             frameIndex = (frameIndex + 1) % walkFrames.length;

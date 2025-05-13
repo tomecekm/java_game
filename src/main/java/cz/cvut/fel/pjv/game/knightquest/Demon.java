@@ -70,7 +70,7 @@ public class Demon extends Character {
             else {
                 disappear = true;
             }
-            // po 1.5 sekundě se nezobrazí nic (zmizí)
+            // disappear after 1.5 seconds
             return;
         }
 
@@ -79,11 +79,6 @@ public class Demon extends Character {
         if (fireballActive) {
             gc.drawImage(fireball, fireballX, fireballY, 100, 30);
         }
-    }
-
-
-    public void setAlive(boolean alive) {
-        this.alive = alive;
     }
 
     public boolean isAlive() {
@@ -105,7 +100,7 @@ public class Demon extends Character {
             frameIndex = (frameIndex + 1) % flyFrames.length;
             lastFrameTime = currentTime;
 
-            // vystřel ohnivou kouli při určitém snímku
+            // shoot fireball at frame 3
             if (frameIndex == 3 && !fireballActive) {
                 shootFireball();
             }

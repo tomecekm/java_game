@@ -8,6 +8,8 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.canvas.Canvas;
 import java.util.Arrays;
+import java.util.List;
+
 import javafx.scene.input.MouseEvent;
 
 public class Level1 {
@@ -37,7 +39,7 @@ public class Level1 {
         stage.show();
         Orc orc = new Orc(100,280,53,37);
         Demon demon = new Demon(740,400, 65, 50);
-        Knight knight = new Knight(63,540,40,45,"mapLevel1.png",1);
+        Knight knight = new Knight(63,540,40,45,1);
         Inventory inventory = new Inventory();
         knight.setInventory(inventory);
         scene.setOnKeyPressed(event -> {
@@ -50,16 +52,13 @@ public class Level1 {
             }
         });
 
-        scene.setOnMouseClicked((MouseEvent event) -> {
-            inventory.handleClick(event.getSceneX(), event.getSceneY());
-        });
-
+        scene.setOnMouseClicked((MouseEvent event) -> inventory.handleClick(event.getSceneX(), event.getSceneY()));
 
         scene.setOnKeyReleased(knight::unregisterInput);
 
         knight.SetOrc(orc);
-        Chest chest1 = new Chest(235, 410, 40, 40, Arrays.asList(
-                new Key(0,0,30,30)
+        Chest chest1 = new Chest(235, 410, 40, 40, List.of(
+                new Key(0, 0, 30, 30)
         ),false);
 
         Chest chest2 = new Chest(68, 100, 40, 40, Arrays.asList(
@@ -88,7 +87,7 @@ public class Level1 {
                     return;
                 }
 
-                // Draw transition hint when knight is near the area
+                // Draw a transition hint when knight is near the area
                 if (knight.getPosX() >= TRANSITION_X && knight.getPosY() <= TRANSITION_Y) {
                     window.setFill(javafx.scene.paint.Color.WHITE);
                     window.setFont(new javafx.scene.text.Font(14));
@@ -101,7 +100,7 @@ public class Level1 {
                 demon.updateFireball();
                 demon.spawn(window);
                 if (demon.fireballActive) {
-                    knight.handleFireballCollision(demon.fireballX, demon.fireballY, 100, 30, demon.isAlive());
+                    knight.handleFireballCollision(demon.fireballX, demon.fireballY, demon.isAlive());
                 }
 
                 chest2.update(window, knight, inventory);
@@ -113,11 +112,11 @@ public class Level1 {
                 knight.handleCollision(demon);
                 knight.handleArrowCollision(orc);
                 knight.handleArrowCollision(demon);
-                if (knight.death(window, windowWidth, windowHeight, 1)) {
+                if (knight.death(window, 1)) {
                     this.stop();
                 }
 
-                Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
+                Hearts.renderLives(window, hearts, knight.getLives());
                 inventory.draw(window);
             }
         }.start();

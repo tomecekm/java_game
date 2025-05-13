@@ -2,8 +2,6 @@ package cz.cvut.fel.pjv.game.knightquest;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.text.Font;
-import java.util.logging.Logger;
 
 /**
  * Represents a heart icon in the game's health system.
@@ -15,11 +13,9 @@ public class Hearts extends Item {
     private static boolean isPulsing = false;
     private static Thread pulseThread;
     private static double opacity = 1.0;
-    private static final Logger logger = Logger.getLogger("Hearts");
 
     public Hearts(int posX, int posY, int sizeX, int sizeY) {
         super(posX, posY, sizeX, sizeY);
-        // Spustíme pulzující vlákno pouze jednou při vytvoření prvního srdíčka
         if (pulseThread == null) {
             startPulseEffect();
         }
@@ -55,7 +51,6 @@ public class Hearts extends Item {
         });
         pulseThread.setDaemon(true);
         pulseThread.start();
-        logger.info("Heart pulse effect thread started");
     }
 
     /**
@@ -79,16 +74,14 @@ public class Hearts extends Item {
      * @param gc GraphicsContext to draw on
      * @param hearts Array of heart objects to render
      * @param lives Current number of lives the player has
-     * @param canvasWidth Width of the game canvas
-     * @param canvasHeight Height of the game canvas
      */
-    public static void renderLives(GraphicsContext gc, Hearts[] hearts, int lives, double canvasWidth, double canvasHeight) {
+    public static void renderLives(GraphicsContext gc, Hearts[] hearts, int lives) {
         gc.setGlobalAlpha(opacity);
         for (int i = 0; i < lives && i < hearts.length; i++) {
             Hearts heart = hearts[i];
             heart.show(gc, heart.spawnX, heart.spawnY, heart.sizeX, heart.sizeY);
         }
-        gc.setGlobalAlpha(1.0); // Vrátíme průhlednost na normál
+        gc.setGlobalAlpha(1.0); // Reset global alpha to 1.0
     }
     
     public static void stopPulseEffect() {

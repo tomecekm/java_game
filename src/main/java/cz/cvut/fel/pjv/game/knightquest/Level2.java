@@ -20,7 +20,6 @@ public class Level2 {
     private final double windowHeight = 600;
     private final double windowWidth = 900;
     private final Canvas canvas = new Canvas(windowWidth, windowHeight);
-    private boolean gameEnded = false;
      private final Image backgroundImage = new Image("menu.png");
     private final Font myFont = Font.loadFont(getClass().getResourceAsStream("/Heraldic Shadows.otf"), 80);
 
@@ -43,9 +42,9 @@ public class Level2 {
         endGC.fillText("YOU DID IT!", 240, 140);
 
         Button menuButton = new Button("Return to Main Menu");
-        Tools.addAppearnce(menuButton);
+        Tools.addAppearance(menuButton);
         Tools.addHover(menuButton);
-        menuButton.setOnAction(e -> {
+        menuButton.setOnAction(_ -> {
             try {
                 new KnightQuest().start(stage);
             } catch (IOException ex) {
@@ -70,7 +69,7 @@ public class Level2 {
         stage.setResizable(false);
         stage.show();
 
-        Knight knight = new Knight(763, 500, 40, 45, "mapLevel2.png", 2);
+        Knight knight = new Knight(763, 500, 40, 45,  2);
         Inventory inventory = new Inventory();
         inventory.add(new Bow(0, 0, 30, 30));
         knight.setInventory(inventory);
@@ -85,9 +84,7 @@ public class Level2 {
             }
         });
 
-        scene.setOnMouseClicked((MouseEvent event) -> {
-            inventory.handleClick(event.getSceneX(), event.getSceneY());
-        });
+        scene.setOnMouseClicked((MouseEvent event) -> inventory.handleClick(event.getSceneX(), event.getSceneY()));
 
         scene.setOnKeyReleased(knight::unregisterInput);
 
@@ -125,7 +122,7 @@ public class Level2 {
                 demon.updateFireball();
                 demon.spawn(window);
                 if (demon.fireballActive) {
-                    knight.handleFireballCollision(demon.fireballX, demon.fireballY, 100, 30, demon.isAlive());
+                    knight.handleFireballCollision(demon.fireballX, demon.fireballY, demon.isAlive());
                 }
                 knight.handleArrowCollision(demon);
 
@@ -133,7 +130,7 @@ public class Level2 {
                 demon2.updateFireball();
                 demon2.spawn(window);
                 if (demon2.fireballActive) {
-                    knight.handleFireballCollision(demon2.fireballX, demon2.fireballY, 100, 30, demon2.isAlive());
+                    knight.handleFireballCollision(demon2.fireballX, demon2.fireballY, demon2.isAlive());
                 }
                 knight.handleArrowCollision(demon2);
 
@@ -150,14 +147,14 @@ public class Level2 {
                 wizard.updateFireball();
                 wizard.spawn(window);
                 if (wizard.fireballActive) {
-                    knight.handleFireballCollision(wizard.fireballX, wizard.fireballY, 100, 30, wizard.isAlive());
+                    knight.handleFireballCollision(wizard.fireballX, wizard.fireballY, wizard.isAlive());
                 }
                 knight.handleArrowCollision(wizard);
 
                 princess.spawn(window);
 
-                Hearts.renderLives(window, hearts, knight.getLives(), windowWidth, windowHeight);
-                if (knight.death(window, windowWidth, windowHeight, 2)) {
+                Hearts.renderLives(window, hearts, knight.getLives());
+                if (knight.death(window, 2)) {
                     this.stop();
                 }
 
@@ -166,7 +163,6 @@ public class Level2 {
                    Tools.drawAnimatedMessage(window, now, Tools.princessMessage, princess.getPosX() - 70, princess.getPosY());
                 }
                 if (knight.endGame(princess)) {
-                    gameEnded = true;
                     showEndScreen(stage);
                     this.stop();
                 }

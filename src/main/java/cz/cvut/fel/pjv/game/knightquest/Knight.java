@@ -13,7 +13,6 @@ import java.util.logging.Logger;
 public class  Knight extends Character {
     private final int sizeX;
     private final int sizeY;
-    private final Image background;
     private final int[][] currentMap;
     private boolean isDead = false;
     private final int SPEED = 2;
@@ -59,11 +58,10 @@ public class  Knight extends Character {
     private int frameIndex = 0;
     protected final Set<KeyCode> pressedKeys = new HashSet<>(); // for storing pressed keys
 
-    public Knight(int posX, int posY, int sizeX, int sizeY, String backgroundPath, int level) {
+    public Knight(int posX, int posY, int sizeX, int sizeY, int level) {
         super(posX, posY);
         this.sizeX = sizeX;
         this.sizeY = sizeY;
-        this.background = new Image(backgroundPath);
         if(level == 1){
             currentMap = Tools.map1;
         }
@@ -186,7 +184,7 @@ public class  Knight extends Character {
      * Checks if the knight is within interaction distance of an item.
      * @param item The item to check distance to
      * @param keycode The key that must be pressed for interaction
-     * @return true if the knight is close enough and the specified key is pressed
+     * @return true, if the knight is close enough and the specified key is pressed
      */
     public boolean isCloseTo(Item item, KeyCode keycode){
         int x = Math.abs(posX - item.getPosX());
@@ -225,12 +223,10 @@ public class  Knight extends Character {
     /**
      * Checks if the knight has died and handles game over state.
      * @param gc GraphicsContext to draw game over screen
-     * @param w Window width
-     * @param h Window height
      * @param levelNumber Current level number
-     * @return true if game should end due to knight's death
+     * @return true if the game should end due to knight's death
      */
-    public boolean death(GraphicsContext gc, double w, double h, int levelNumber) {
+    public boolean death(GraphicsContext gc, int levelNumber) {
         if (lives <= 0) {
             if (!isDead) {
                 die();
@@ -250,7 +246,7 @@ public class  Knight extends Character {
      * @param character The character to check collision with
      */
     public void handleCollision(Character character) {
-        if (character instanceof Orc orc && !orc.isAlive()) return;
+        if (character instanceof Orc orcEnemy && !orcEnemy.isAlive()) return;
         if (character instanceof Demon demon && !demon.isAlive()) return;
         if (isColliding(character)) {
             long nowMillis = System.currentTimeMillis();
@@ -272,20 +268,18 @@ public class  Knight extends Character {
      * Handles collision between the knight and demon's fireball.
      * @param fireballX X coordinate of the fireball
      * @param fireballY Y coordinate of the fireball
-     * @param fireballWidth Width of the fireball hitbox
-     * @param fireballHeight Height of the fireball hitbox
      * @param demonAlive Whether the demon that shot the fireball is still alive
      */
-    public void handleFireballCollision(int fireballX, int fireballY, int fireballWidth, int fireballHeight, boolean demonAlive) {
+    public void handleFireballCollision(int fireballX, int fireballY, boolean demonAlive) {
         if (isDead || !demonAlive) return;
 
         // Adjust hitbox size and position
-        int adjustedFireballWidth = 40;  // Reduced from 100
-        int adjustedFireballHeight = 20; // Reduced from 30
+        int FireballWidth = 40;
+        int FireballHeight = 20;
         int adjustedFireballY = fireballY + 5; // Shift hitbox up slightly
 
         long nowMillis = System.currentTimeMillis();
-        if (willCollide(posX, posY, fireballX, adjustedFireballY, adjustedFireballWidth, adjustedFireballHeight) &&
+        if (willCollide(posX, posY, fireballX, adjustedFireballY, FireballWidth, FireballHeight) &&
                 nowMillis - lastHitTime > 1000) {
 
             if (lives > 0) {
@@ -341,8 +335,8 @@ public class  Knight extends Character {
             arrowActive = false;
 
 
-            if (character instanceof Orc orc) {
-                orc.setAlive(false);
+            if (character instanceof Orc orcEnemy) {
+                orcEnemy.setAlive(false);
             } else if (character instanceof Demon demon) {
                 demon.hitByArrow();
             } else if (character instanceof Wizzard wizard) {
@@ -354,9 +348,9 @@ public class  Knight extends Character {
     private final int PRINCESS_INTERACTION_DISTANCE = 80;
 
     /**
-     * Checks if the game should end based on knight's proximity to princess.
+     * Checks if the game should end based on knight's proximity to a princess.
      * @param princess The princess character to check distance to
-     * @return true if knight is close enough to princess and E key is pressed
+     * @return true if knight is close enough to a princess and an E key is pressed
      */
     public boolean endGame(Princess princess) {
         int distanceX = Math.abs(posX - princess.getPosX());

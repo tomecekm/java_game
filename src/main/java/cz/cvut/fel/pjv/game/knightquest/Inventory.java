@@ -50,7 +50,7 @@ public class Inventory {
             gc.strokeRect(x + i * (slotSize + padding), y, slotSize, slotSize);
 
             if (slots[i] != null) {
-                // vykresli ikonu itemu pomocí jeho metody show()
+                // draw an item icon to slot
                 slots[i].show(gc, x + i * (slotSize + padding), y, slotSize, slotSize);
             }
 
