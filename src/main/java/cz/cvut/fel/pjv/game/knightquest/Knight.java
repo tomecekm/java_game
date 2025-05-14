@@ -117,6 +117,10 @@ public class  Knight extends Character {
         this.orc = orc;
     }
 
+    private boolean arrowHitWall = false;
+    private long arrowHitWallTime = 0;
+    private final long ARROW_WALL_DELAY = 300; // 300ms delay before arrow disappears
+
     /**
      * Updates the knight's position and state based on current input and game state.
      * Handles movement, animation frames, and arrow positioning.
@@ -170,11 +174,32 @@ public class  Knight extends Character {
         }
 
         if (arrowActive) {
-            arrowX += arrowDirX * arrowSpeed;
-            arrowY += arrowDirY * arrowSpeed;
+            int newArrowX = arrowX + arrowDirX * arrowSpeed;
+            int newArrowY = arrowY + arrowDirY * arrowSpeed;
 
-            if (arrowX < 0 || arrowX > 900 || arrowY < 0 || arrowY > 600) {
-                arrowActive = false;
+            // Check if arrow will hit a wall
+            if (!isWalkable(newArrowX, newArrowY) && !arrowHitWall) {
+                arrowHitWall = true;
+                arrowHitWallTime = System.currentTimeMillis();
+                // Stop arrow movement
+                arrowDirX = 0;
+                arrowDirY = 0;
+            } else if (arrowHitWall) {
+                // Check if delay has passed
+                if (System.currentTimeMillis() - arrowHitWallTime > ARROW_WALL_DELAY) {
+                    arrowActive = false;
+                    arrowHitWall = false;
+                }
+            } else {
+                // Normal arrow movement
+                arrowX = newArrowX;
+                arrowY = newArrowY;
+
+                // Check if arrow is out of bounds
+                if (arrowX < 0 || arrowX > 900 || arrowY < 0 || arrowY > 600) {
+                    arrowActive = false;
+                    arrowHitWall = false;
+                }
             }
         }
 
@@ -313,6 +338,7 @@ public class  Knight extends Character {
             else if (arrowDirY == 1) currentArrowImage = arrowDown;
 
             arrowActive = true;
+            arrowHitWall = false; // Reset wall hit status
         }
     }
 

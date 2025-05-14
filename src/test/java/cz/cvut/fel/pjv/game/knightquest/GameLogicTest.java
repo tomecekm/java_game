@@ -1,12 +1,11 @@
 package cz.cvut.fel.pjv.game.knightquest;
 
 import javafx.embed.swing.JFXPanel;
-import javafx.scene.input.KeyCode;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
-import java.util.Arrays;
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameLogicTest {
@@ -117,14 +116,11 @@ class GameLogicTest {
     @Test
     @DisplayName("Test chest interaction")
     void testChestInteraction() {
-        Chest chest = new Chest(105, 105, 30, 30, Arrays.asList(new Key(0, 0, 30, 30)), false);
+        Chest chest = new Chest(105, 105, 30, 30, List.of(new Key(0, 0, 30, 30)), false);
         Key key = new Key(0, 0, 30, 30);
-        
-        // Test chest without key
-        knight.setPosX(100);
-        knight.setPosY(100);
+
         assertFalse(chest.isOpened());
-        
+
         // Test chest with key
         inventory.add(key);
         assertTrue(inventory.containsItem(Key.class));
